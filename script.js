@@ -26,3 +26,15 @@ function sendEnquiry(e){
  success.textContent="Thank you! Your enquiry was submitted successfully.";
  e.target.reset();
 }
+function openTool(tool) {
+  const box = document.getElementById("businessResult");
+
+  const messages = {
+    "Invoice": "Invoice tool selected. Add customer, items, quantity and price.",
+    "Profit Margin": "Profit Margin = (Selling Price - Cost Price) ÷ Selling Price × 100",
+    "Salary": "Salary tool selected. Calculate gross salary, deductions and net salary.",
+    "Break-even": "Break-even = Fixed Costs ÷ (Selling Price - Variable Cost)"
+  };
+
+  box.textContent = messages[tool];
+}
