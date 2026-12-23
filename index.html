@@ -1,7 +1,106 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GetFormulas - Calculators and Formula Tools</title><meta name="description" content="Free calculators, Excel formulas and useful online tools."><link rel="stylesheet" href="style.css"></head>
-<body><header><a href="/" class="brand"><img src="final%20Pavangetform.png" alt="GetFormulas logo"><span>GetFormulas</span></a>
-<main><section class="hero"><p class="tag">Get FORMULAS • CALCULATORS • TOOLS</p><h1>Find the formula you need.</h1><p>Simple, accurate tools for study, finance, business and everyday calculations.</p><input id="search" placeholder="Search GST, EMI, percentage..." oninput="searchTools()"></section>
-<section id="tools"><h2>Popular calculators</h2><div class="grid"><article class="card tool"><h3>Percentage calculator</h3><input id="p1" type="number" placeholder="Percentage"><input id="p2" type="number" placeholder="Number"><button onclick="percentage()">Calculate</button><b id="pr"></b></article><article class="card tool"><h3>GST calculator</h3><input id="g1" type="number" placeholder="Amount in INR"><input id="g2" type="number" value="18" placeholder="GST rate %"><button onclick="gst()">Calculate</button><b id="gr"></b></article><article class="card tool"><h3>EMI calculator</h3><input id="e1" type="number" placeholder="Loan amount"><input id="e2" type="number" value="10" placeholder="Annual interest %"><input id="e3" type="number" value="12" placeholder="Months"><button onclick="emi()">Calculate</button><b id="er"></b></article><article class="card tool"><h3>Age calculator</h3><input id="dob" type="date"><button onclick="age()">Calculate</button><b id="ar"></b></article></div></section>
-<section id="formulas" class="wide"><h2>Formula library</h2><p>Excel formulas, Google Sheets formulas, GST formulas, finance formulas and business templates will be added here.</p></section><section id="about" class="wide"><h2>About Get  Formulas</h2><p>A one-stop destination for clear formulas, accurate calculators and practical business tools.</p></section></main><footer>Privacy Policy · Terms of Use · Contact · © 2026 Get Formulas. All rights reserved.</footer><script src="script.js"></script></body></html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GetFormulas - Calculators and Formula Tools</title>
+  <meta name="description" content="Free calculators, Excel formulas and useful online tools.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <a href="/" class="brand">
+      <img src="final%20Pavangetform.png" alt="GetFormulas logo">
+      <span>GetFormulas</span>
+    </a>
+
+    <nav>
+      <a href="#tools">Calculators</a>
+      <a href="#formulas">Formulas</a>
+      <a href="#business">Business Tools</a>
+      <a href="#converters">Converters</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="tag">GET FORMULAS • CALCULATORS • TOOLS</p>
+      <h1>Find the formula you need.</h1>
+      <p>Simple, accurate tools for study, finance, business and everyday calculations.</p>
+      <input id="search" placeholder="Search GST, EMI, percentage..." oninput="searchTools()">
+    </section>
+
+    <section id="tools">
+      <h2>Popular Calculators</h2>
+
+      <div class="grid">
+        <article class="card tool">
+          <h3>Percentage Calculator</h3>
+          <input id="p1" type="number" placeholder="Percentage">
+          <input id="p2" type="number" placeholder="Number">
+          <button onclick="percentage()">Calculate</button>
+          <b id="pr"></b>
+        </article>
+
+        <article class="card tool">
+          <h3>GST Calculator</h3>
+          <input id="g1" type="number" placeholder="Amount in INR">
+          <input id="g2" type="number" value="18" placeholder="GST rate %">
+          <button onclick="gst()">Calculate</button>
+          <b id="gr"></b>
+        </article>
+
+        <article class="card tool">
+          <h3>EMI Calculator</h3>
+          <input id="e1" type="number" placeholder="Loan amount">
+          <input id="e2" type="number" value="10" placeholder="Annual interest %">
+          <input id="e3" type="number" value="12" placeholder="Months">
+          <button onclick="emi()">Calculate</button>
+          <b id="er"></b>
+        </article>
+
+        <article class="card tool">
+          <h3>Age Calculator</h3>
+          <input id="dob" type="date">
+          <button onclick="age()">Calculate</button>
+          <b id="ar"></b>
+        </article>
+      </div>
+    </section>
+
+    <section id="formulas" class="wide">
+      <h2>Formula Library</h2>
+      <p>Excel formulas, Google Sheets formulas, GST formulas, finance formulas and business templates.</p>
+    </section>
+
+    <section id="business" class="wide">
+      <h2>Business Tools</h2>
+      <p>Useful tools for invoices, profit margins, salaries, budgets and business calculations.</p>
+    </section>
+
+    <section id="converters" class="wide">
+      <h2>Converters</h2>
+      <p>Convert currency, length, weight, temperature, area and other common units.</p>
+    </section>
+
+    <section id="about" class="wide">
+      <h2>About GetFormulas</h2>
+      <p>A one-stop destination for clear formulas, accurate calculators and practical business tools.</p>
+    </section>
+
+    <section id="contact" class="wide">
+      <h2>Contact</h2>
+      <p>For questions and suggestions, contact us at pavanpalem.business@gmail.com.</p>
+    </section>
+  </main>
+
+  <footer>
+    Privacy Policy · Terms of Use · Contact · © 2026 GetFormulas. All rights reserved.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
