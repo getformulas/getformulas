@@ -2,105 +2,85 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GetFormulas - Calculators and Formula Tools</title>
-  <meta name="description" content="Free calculators, Excel formulas and useful online tools.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GetFormulas | Calculators, Formulas and Tools</title>
+  <meta name="description" content="Professional calculators, formulas, business tools and converters.">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-  <header>
-    <a href="/" class="brand">
+  <header class="site-header">
+    <a class="brand" href="/">
       <img src="final%20Pavangetform.png" alt="GetFormulas logo">
       <span>GetFormulas</span>
     </a>
-
     <nav>
-      <a href="#tools">Calculators</a>
+      <a href="#calculators">Calculators</a>
       <a href="#formulas">Formulas</a>
       <a href="#business">Business Tools</a>
       <a href="#converters">Converters</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
+    <a class="nav-button" href="#calculators">Explore Tools</a>
   </header>
 
   <main>
     <section class="hero">
-      <p class="tag">GET FORMULAS • CALCULATORS • TOOLS</p>
+      <span class="eyebrow">FORMULAS • CALCULATORS • TOOLS</span>
       <h1>Find the formula you need.</h1>
       <p>Simple, accurate tools for study, finance, business and everyday calculations.</p>
-      <input id="search" placeholder="Search GST, EMI, percentage..." oninput="searchTools()">
+      <div class="search-box">
+        <span>⌕</span>
+        <input id="search" oninput="searchTools()" placeholder="Search calculators, formulas, or tools...">
+      </div>
+      <a class="primary-button" href="#calculators">Explore Calculators</a>
     </section>
 
-    <section id="tools">
-      <h2>Popular Calculators</h2>
-
-      <div class="grid">
-        <article class="card tool">
-          <h3>Percentage Calculator</h3>
-          <input id="p1" type="number" placeholder="Percentage">
-          <input id="p2" type="number" placeholder="Number">
-          <button onclick="percentage()">Calculate</button>
-          <b id="pr"></b>
-        </article>
-
-        <article class="card tool">
-          <h3>GST Calculator</h3>
-          <input id="g1" type="number" placeholder="Amount in INR">
-          <input id="g2" type="number" value="18" placeholder="GST rate %">
-          <button onclick="gst()">Calculate</button>
-          <b id="gr"></b>
-        </article>
-
-        <article class="card tool">
-          <h3>EMI Calculator</h3>
-          <input id="e1" type="number" placeholder="Loan amount">
-          <input id="e2" type="number" value="10" placeholder="Annual interest %">
-          <input id="e3" type="number" value="12" placeholder="Months">
-          <button onclick="emi()">Calculate</button>
-          <b id="er"></b>
-        </article>
-
-        <article class="card tool">
-          <h3>Age Calculator</h3>
-          <input id="dob" type="date">
-          <button onclick="age()">Calculate</button>
-          <b id="ar"></b>
-        </article>
+    <section id="calculators" class="section">
+      <div class="section-heading"><span>QUICK RESULTS</span><h2>Popular Calculators</h2></div>
+      <div class="card-grid">
+        <article class="card"><div class="icon">%</div><h3>Percentage Calculator</h3><p>Calculate percentages quickly and accurately.</p><a href="#tools">Calculate now →</a></article>
+        <article class="card"><div class="icon">₹</div><h3>GST Calculator</h3><p>Calculate GST, CGST, SGST and total amount.</p><a href="#tools">Calculate now →</a></article>
+        <article class="card"><div class="icon">EMI</div><h3>EMI Calculator</h3><p>Estimate monthly loan payments and interest.</p><a href="#tools">Calculate now →</a></article>
+        <article class="card"><div class="icon">%</div><h3>Discount Calculator</h3><p>Find discounts and final selling prices.</p><a href="#tools">Calculate now →</a></article>
       </div>
     </section>
 
-    <section id="formulas" class="wide">
-      <h2>Formula Library</h2>
-      <p>Excel formulas, Google Sheets formulas, GST formulas, finance formulas and business templates.</p>
+    <section id="formulas" class="section soft">
+      <div class="section-heading"><span>LEARN BETTER</span><h2>Formula Library</h2></div>
+      <div class="pill-grid"><span>Excel Formulas</span><span>Google Sheets Formulas</span><span>GST Formulas</span><span>Finance Formulas</span></div>
     </section>
 
-    <section id="business" class="wide">
-      <h2>Business Tools</h2>
-      <p>Useful tools for invoices, profit margins, salaries, budgets and business calculations.</p>
+    <section id="business" class="section">
+      <div class="section-heading"><span>WORK SMARTER</span><h2>Business Tools</h2></div>
+      <div class="pill-grid"><span>Invoice Tool</span><span>Profit Margin Tool</span><span>Salary Tool</span><span>Break-even Tool</span></div>
     </section>
 
-    <section id="converters" class="wide">
-      <h2>Converters</h2>
-      <p>Convert currency, length, weight, temperature, area and other common units.</p>
+    <section id="converters" class="section soft">
+      <div class="section-heading"><span>CONVERT EASILY</span><h2>Converters</h2></div>
+      <div class="pill-grid"><span>Currency Converter</span><span>Length Converter</span><span>Weight Converter</span><span>Temperature Converter</span></div>
     </section>
 
-    <section id="about" class="wide">
-      <h2>About GetFormulas</h2>
-      <p>A one-stop destination for clear formulas, accurate calculators and practical business tools.</p>
+    <section id="about" class="why section">
+      <div><span class="section-heading">WHY GETFORMULAS?</span><h2>Tools made for real everyday needs.</h2></div>
+      <div class="benefits"><span>✓ Fast results</span><span>✓ Simple explanations</span><span>✓ Free tools</span><span>✓ Mobile-friendly</span></div>
     </section>
 
-    <section id="contact" class="wide">
-      <h2>Contact</h2>
-      <p>For questions and suggestions, contact us at pavanpalem.business@gmail.com.</p>
+    <section id="contact" class="contact section">
+      <div class="section-heading"><span>GET IN TOUCH</span><h2>Send an enquiry</h2></div>
+      <form onsubmit="event.preventDefault();document.getElementById('success').hidden=false;this.reset()">
+        <input required placeholder="Full Name">
+        <input required placeholder="Phone Number" type="tel">
+        <input required placeholder="Subject">
+        <select required><option value="">Select enquiry type</option><option>General Question</option><option>Calculator Help</option><option>Formula Request</option><option>Business Tool Request</option><option>Feedback</option></select>
+        <textarea required placeholder="Write your message"></textarea>
+        <button class="primary-button" type="submit">Submit Enquiry</button>
+        <p id="success" class="success" hidden>Thank you. Your enquiry has been received.</p>
+      </form>
     </section>
   </main>
 
-  <footer>
-    Privacy Policy · Terms of Use · Contact · © 2026 GetFormulas. All rights reserved.
-  </footer>
-
+  <footer><strong>GetFormulas</strong><p>Simple formulas. Accurate tools. Better decisions.</p><small>Privacy Policy · Terms of Use · © 2026 GetFormulas. All rights reserved.</small></footer>
   <script src="script.js"></script>
 </body>
 </html>
