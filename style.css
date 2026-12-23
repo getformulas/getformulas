@@ -1,8 +1,7 @@
-.construction-banner {
-  background: #fff4d6;
-  color: #7a4b00;
+.support-message {
   text-align: center;
-  padding: 12px 20px;
+  padding: 14px 20px;
+  color: #5b4b8a;
+  background: #f5f1ff;
   font-weight: 600;
-  border-bottom: 1px solid #f0d58a;
 }
