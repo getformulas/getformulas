@@ -1,7 +1,6 @@
 function percentage() {
   const a = Number(document.getElementById("p1").value);
   const b = Number(document.getElementById("p2").value);
-
   document.getElementById("pr").textContent =
     a && b ? `${a}% of ${b} = ${(a * b / 100).toFixed(2)}` : "Enter both values";
 }
@@ -10,46 +9,43 @@ function gst() {
   const amount = Number(document.getElementById("g1").value);
   const rate = Number(document.getElementById("g2").value);
   const tax = amount * rate / 100;
-
   document.getElementById("gr").textContent =
     amount ? `GST: ₹${tax.toFixed(2)} | Total: ₹${(amount + tax).toFixed(2)}` : "Enter amount";
 }
 
 function emi() {
-  const principal = Number(document.getElementById("e1").value);
-  const rate = Number(document.getElementById("e2").value) / 1200;
-  const months = Number(document.getElementById("e3").value);
+  const p = Number(document.getElementById("e1").value);
+  const r = Number(document.getElementById("e2").value) / 1200;
+  const n = Number(document.getElementById("e3").value);
 
-  if (!principal || !months) {
+  if (!p || !n) {
     document.getElementById("er").textContent = "Enter loan details";
     return;
   }
 
-  const payment = principal * rate * Math.pow(1 + rate, months) /
-    (Math.pow(1 + rate, months) - 1);
+  const payment = p * r * Math.pow(1 + r, n) /
+    (Math.pow(1 + r, n) - 1);
 
   document.getElementById("er").textContent =
     `Monthly EMI: ₹${payment.toFixed(2)}`;
 }
 
 function age() {
-  const birthDate = new Date(document.getElementById("dob").value);
+  const birth = new Date(document.getElementById("dob").value);
 
-  if (isNaN(birthDate)) {
+  if (isNaN(birth)) {
     document.getElementById("ar").textContent = "Select your birth date";
     return;
   }
 
   const today = new Date();
-  let years = today.getFullYear() - birthDate.getFullYear();
+  let years = today.getFullYear() - birth.getFullYear();
 
   if (
-    today.getMonth() < birthDate.getMonth() ||
-    (today.getMonth() === birthDate.getMonth() &&
-      today.getDate() < birthDate.getDate())
-  ) {
-    years--;
-  }
+    today.getMonth() < birth.getMonth() ||
+    (today.getMonth() === birth.getMonth() &&
+      today.getDate() < birth.getDate())
+  ) years--;
 
   document.getElementById("ar").textContent = `Age: ${years} years`;
 }
@@ -62,6 +58,16 @@ function searchTools() {
       ? "block"
       : "none";
   });
+}
+
+function openTool(tool) {
+  document.getElementById("businessResult").textContent =
+    `${tool} tool selected.`;
+}
+
+function openConverter(type) {
+  document.getElementById("converterResult").textContent =
+    `${type} converter selected.`;
 }
 
 function sendEnquiry(event) {
