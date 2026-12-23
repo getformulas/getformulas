@@ -1,5 +1,28 @@
-function percentage(){var a=Number(p1.value),b=Number(p2.value);pr.textContent=a&&b?a+'% of '+b+' = '+(a*b/100):'Enter both values.'}
-function gst(){var a=Number(g1.value),r=Number(g2.value),t=a*r/100;gr.textContent=a?'GST: Rs '+t.toFixed(2)+' | Total: Rs '+(a+t).toFixed(2):'Enter an amount.'}
-function emi(){var p=Number(e1.value),r=Number(e2.value)/1200,n=Number(e3.value);var x=r?p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):p/n;er.textContent=p&&n?'Monthly EMI: Rs '+x.toFixed(2):'Enter valid values.'}
-function age(){var d=new Date(dob.value),now=new Date();var y=now.getFullYear()-d.getFullYear();if(now.getMonth()<d.getMonth()||now.getMonth()==d.getMonth()&&now.getDate()<d.getDate())y--;ar.textContent=dob.value?'Age: '+y+' years':'Select a birth date.'}
-function searchTools(){var q=search.value.toLowerCase();document.querySelectorAll('.tool').forEach(function(x){x.style.display=x.innerText.toLowerCase().includes(q)?'block':'none'})}
+function percentage(){
+ const a=+p1.value,b=+p2.value;
+ pr.textContent=Number.isFinite(a)&&Number.isFinite(b)?`${a}% of ${b} = ${(a*b/100).toFixed(2)}`:"Enter both values";
+}
+function gst(){
+ const a=+g1.value,r=+g2.value,t=a*r/100;
+ gr.textContent=a?`GST: ₹${t.toFixed(2)} | Total: ₹${(a+t).toFixed(2)}`:"Enter amount";
+}
+function emi(){
+ const p=+e1.value,r=+e2.value/1200,n=+e3.value;
+ er.textContent=p&&n?`Monthly EMI: ₹${(p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1)).toFixed(2)}`:"Enter loan details";
+}
+function age(){
+ const d=new Date(dob.value),today=new Date();
+ if(isNaN(d))return ar.textContent="Select your birth date";
+ let y=today.getFullYear()-d.getFullYear();
+ if(today<new Date(today.getFullYear(),d.getMonth(),d.getDate()))y--;
+ ar.textContent=`Age: ${y} years`;
+}
+function searchTools(){
+ const q=search.value.toLowerCase();
+ document.querySelectorAll(".tool").forEach(x=>x.style.display=x.textContent.toLowerCase().includes(q)?"block":"none");
+}
+function sendEnquiry(e){
+ e.preventDefault();
+ success.textContent="Thank you! Your enquiry was submitted successfully.";
+ e.target.reset();
+}
