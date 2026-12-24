@@ -63,15 +63,68 @@ function age() {
   output.textContent = `Age: ${years} years`;
 }
 
-function searchTools() {
-  const query = document.getElementById("search").value.toLowerCase();
-  document.querySelectorAll(".tool").forEach(tool => {
-    tool.style.display = tool.textContent.toLowerCase().includes(query)
-      ? ""
-      : "none";
-  });
-}
 
+function searchTools() {
+  const input = document.getElementById("search");
+  const query = input.value.trim().toLowerCase();
+  document.querySelectorAll(".tool").forEach(tool => {
+    tool.style.display = tool.textContent.toLowerCase().includes(query) ? "" : "none";
+  });
+  let results = document.getElementById("formula-search-results");
+  if (!results) {
+    results = document.createElement("div");
+    results.id = "formula-search-results";
+    results.setAttribute("aria-live", "polite");
+    results.style.cssText = "width:min(650px,90%);margin:0 auto 24px;padding:18px;text-align:left;background:#fff;border:1px solid #d8ddec;border-radius:10px";
+    input.insertAdjacentElement("afterend", results);
+  }
+  results.replaceChildren();
+  results.hidden = !query;
+  if (!query) return;
+  const entries = excelFormulas.map(([name, syntax, example, use]) => ({ category: "Excel", name, syntax, example, use }));
+  Object.entries(otherFormulas).forEach(([category, group]) => {
+    group.items.forEach(([name, syntax, explanation, use]) => {
+      entries.push({ category, name, syntax, example: use ? explanation : "", use: use || explanation });
+    });
+  });
+  const matches = entries.filter(item =>
+    [item.name, item.category, item.syntax, item.example, item.use]
+      .some(value => value.toLowerCase().includes(query))
+  );
+  matches.sort((a, b) => {
+    const rank = item => item.name.toLowerCase() === query ? 0
+      : item.name.toLowerCase().startsWith(query) ? 1 : 2;
+    return rank(a) - rank(b) || a.name.localeCompare(b.name);
+  });
+  if (!matches.length) {
+    results.textContent = "No matching formulas found.";
+    return;
+  }
+  const first = matches[0];
+  const heading = document.createElement("h3");
+  heading.textContent = `${first.category}: ${first.name}`;
+  const syntax = document.createElement("p");
+  syntax.textContent = `Formula: ${first.syntax}`;
+  const example = document.createElement("p");
+  example.textContent = first.example ? `Example: ${first.example}` : "";
+  const use = document.createElement("p");
+  use.textContent = `Use: ${first.use}`;
+  const open = document.createElement("button");
+  open.type = "button";
+  open.className = "button";
+  open.textContent = "Open in Formula Library";
+  open.addEventListener("click", () => {
+    const section = document.getElementById("formulas");
+    showFormulaGuide(section, first.category);
+    if (first.category === "Excel") {
+      const filter = section.querySelector(".interactive-panel input[type='search']");
+      filter.value = first.name;
+      filter.dispatchEvent(new Event("input"));
+    }
+    section.scrollIntoView({ behavior: "smooth" });
+  });
+  results.append(heading, syntax, example, use, open);
+}
 function sendEnquiry(event) {
   event.preventDefault();
   document.getElementById("success").textContent =
