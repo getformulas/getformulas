@@ -27,7 +27,7 @@ function sendEnquiry(e){
  e.target.reset();
 }
 // Formula Library, Business Tools, and Converters
-document.addEventListener("DOMContentLoaded", () => {
+function initInteractiveSections() {
   const formulas = {
     "Excel": {
       title: "Excel formulas",
@@ -281,4 +281,10 @@ document.addEventListener("DOMContentLoaded", () => {
     [amount, from, to].forEach(control => control.addEventListener("input", update));
     box.append(amount, from, to, output);
   });
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initInteractiveSections);
+} else {
+  initInteractiveSections();
+}
