@@ -1,6 +1,7 @@
 function percentage() {
   const a = Number(document.getElementById("p1").value);
   const b = Number(document.getElementById("p2").value);
+
   document.getElementById("pr").textContent =
     a && b ? `${a}% of ${b} = ${(a * b / 100).toFixed(2)}` : "Enter both values";
 }
@@ -9,22 +10,23 @@ function gst() {
   const amount = Number(document.getElementById("g1").value);
   const rate = Number(document.getElementById("g2").value);
   const tax = amount * rate / 100;
+
   document.getElementById("gr").textContent =
     amount ? `GST: ₹${tax.toFixed(2)} | Total: ₹${(amount + tax).toFixed(2)}` : "Enter amount";
 }
 
 function emi() {
-  const p = Number(document.getElementById("e1").value);
-  const r = Number(document.getElementById("e2").value) / 1200;
-  const n = Number(document.getElementById("e3").value);
+  const principal = Number(document.getElementById("e1").value);
+  const rate = Number(document.getElementById("e2").value) / 1200;
+  const months = Number(document.getElementById("e3").value);
 
-  if (!p || !n) {
+  if (!principal || !months) {
     document.getElementById("er").textContent = "Enter loan details";
     return;
   }
 
-  const payment = p * r * Math.pow(1 + r, n) /
-    (Math.pow(1 + r, n) - 1);
+  const payment = principal * rate * Math.pow(1 + rate, months) /
+    (Math.pow(1 + rate, months) - 1);
 
   document.getElementById("er").textContent =
     `Monthly EMI: ₹${payment.toFixed(2)}`;
@@ -45,7 +47,9 @@ function age() {
     today.getMonth() < birth.getMonth() ||
     (today.getMonth() === birth.getMonth() &&
       today.getDate() < birth.getDate())
-  ) years--;
+  ) {
+    years--;
+  }
 
   document.getElementById("ar").textContent = `Age: ${years} years`;
 }
@@ -72,7 +76,9 @@ function openConverter(type) {
 
 function sendEnquiry(event) {
   event.preventDefault();
+
   document.getElementById("success").textContent =
     "Thank you! Your enquiry was submitted successfully.";
+
   event.target.reset();
 }
