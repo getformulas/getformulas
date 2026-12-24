@@ -1,44 +1,8 @@
-body {
-  background: #ffffff;
-  color: var(--text);
-}
-
-.hero {
-  background: #ffffff;
-}
-
-.light {
-  background: #f4f8ff;
-}
-
-.tool-card,
-.calculator {
-  background: #ffffff;
-  border: 1px solid #c9dcf7;
-}
-
-.tool-card:hover {
-  border-color: #1769e0;
-  background: #eef5ff;
-}
-
-.calculator button,
-.tool-panel button {
-  background: #1769e0;
-  color: #ffffff;
-}
-
-.calculator button:hover,
-.tool-panel button:hover {
-  background: #0b3d91;
-}
-
-#search {
-  background: #ffffff;
-  border: 2px solid #1769e0;
-}
-
-header {
-  background: #ffffff;
-  border-bottom: 2px solid #d9e8ff;
+:root {
+  --navy: #0b3d91;
+  --purple: #1769e0;
+  --blue: #1769e0;
+  --text: #102a43;
+  --muted: #60758a;
+  --background: #ffffff;
 }
