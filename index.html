@@ -54,7 +54,41 @@ footer{background:var(--navy);color:#fff;text-align:center;padding:40px}footer p
 <article class="card tool"><h3>Age Calculator</h3><input id="dob" type="date"><button class="button" onclick="age()">Calculate</button><p id="ar" class="result"></p></article>
 </div>
 </section>
+<section id="virtual-calculator" class="calculator-section">
+  <span class="label">EVERYDAY TOOL</span>
+  <h2>Virtual Calculator</h2>
 
+  <div class="virtual-calculator">
+    <input id="calcDisplay" class="calc-display" value="0" readonly>
+
+    <div class="calc-buttons">
+      <button onclick="clearCalculator()">C</button>
+      <button onclick="deleteCalculator()">⌫</button>
+      <button onclick="calculatorInput('%')">%</button>
+      <button onclick="calculatorInput('/')">÷</button>
+
+      <button onclick="calculatorInput('7')">7</button>
+      <button onclick="calculatorInput('8')">8</button>
+      <button onclick="calculatorInput('9')">9</button>
+      <button onclick="calculatorInput('*')">×</button>
+
+      <button onclick="calculatorInput('4')">4</button>
+      <button onclick="calculatorInput('5')">5</button>
+      <button onclick="calculatorInput('6')">6</button>
+      <button onclick="calculatorInput('-')">−</button>
+
+      <button onclick="calculatorInput('1')">1</button>
+      <button onclick="calculatorInput('2')">2</button>
+      <button onclick="calculatorInput('3')">3</button>
+      <button onclick="calculatorInput('+')">+</button>
+
+      <button class="zero" onclick="calculatorInput('0')">0</button>
+      <button onclick="calculatorInput('.')">.</button>
+      <button class="equals" onclick="calculateResult()">=</button>
+    </div>
+  </div>
+</section>
+  
 <section id="formulas" class="light"><span class="label">LEARN BETTER</span><h2>Formula Library</h2><div class="pills"><div class="pill">Excel</div><div class="pill">Google Sheets</div><div class="pill">GST</div><div class="pill">Finance</div></div></section>
 <section id="business"><span class="label">WORK SMARTER</span><h2>Business Tools</h2><div class="pills"><div class="pill">Invoice</div><div class="pill">Profit Margin</div><div class="pill">Salary</div><div class="pill">Break-even</div></div></section>
 <section id="converters" class="light"><span class="label">CONVERT EASILY</span><h2>Converters</h2><div class="pills"><div class="pill">Currency</div><div class="pill">Length</div><div class="pill">Weight</div><div class="pill">Temperature</div></div></section>
