@@ -1,120 +1,68 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GetFormulas Tools</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GetFormulas | Calculators, Formulas and Tools</title>
+<style>
+:root{--navy:#10182f;--purple:#6d4bc3;--blue:#6278e8;--bg:#f5f7fb;--text:#17213d;--muted:#64708b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{height:72px;background:#fff;border-bottom:1px solid #e1e5ef;display:flex;align-items:center;padding:0 6%;gap:25px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:bold;font-size:21px;text-decoration:none}
+.brand img{width:42px;height:42px;object-fit:contain}nav{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--text);text-decoration:none}
+.button{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;padding:12px 18px;border:0;border-radius:8px;text-decoration:none;cursor:pointer}
+.hero{text-align:center;padding:90px 20px;background:linear-gradient(135deg,#e9edff,#f1eaff)}
+.hero h1{font-size:clamp(40px,7vw,72px);margin:15px 0}.hero p{color:var(--muted);font-size:18px}
+.search{width:min(650px,90%);padding:16px;border:1px solid #d8ddec;border-radius:10px;margin:25px auto;display:block}
+section{max-width:1200px;margin:auto;padding:70px 6%}h2{font-size:34px}.label{color:var(--purple);letter-spacing:2px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{background:#fff;padding:25px;border:1px solid #e1e5ef;border-radius:14px;box-shadow:0 8px 25px #17213d12}
+.card input{width:100%;padding:11px;margin:5px 0;border:1px solid #ccd3e2;border-radius:6px}.card button{margin-top:8px}.result{font-weight:bold;color:var(--purple)}
+.light{background:#fff;max-width:none}.pills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.pill{background:#eef0ff;padding:20px;border-radius:10px;text-align:center;font-weight:bold}
+.about{background:var(--navy);color:#fff;max-width:none}.about p{color:#cbd5f5}
+form{max-width:650px;display:grid;gap:12px}form input,form textarea{padding:13px;border:1px solid #ccd3e2;border-radius:7px}
+footer{background:var(--navy);color:#fff;text-align:center;padding:40px}footer p{color:#cbd5f5}
+@media(max-width:800px){header{height:auto;padding:15px 5%;flex-wrap:wrap}nav{order:3;width:100%;justify-content:center}.grid,.pills{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.grid,.pills{grid-template-columns:1fr}.hero{padding:60px 15px}}
+</style>
 </head>
 <body>
+
 <header>
-  <a class="logo" href="#">GetFormulas</a>
-  <nav>
-    <a href="#ai">AI Tools</a>
-    <a href="#formulas">Formulas</a>
-    <a href="#calculators">Calculators</a>
-    <a href="#converters">Converters</a>
-    <a href="#business">Business</a>
-  </nav>
+<a class="brand" href="#home"><img src="final%20Pavangetform.png" alt="GetFormulas logo">GetFormulas</a>
+<nav>
+<a href="#home">Home</a><a href="#calculators">Calculators</a><a href="#formulas">Formulas</a>
+<a href="#business">Business Tools</a><a href="#converters">Converters</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+<a class="button" href="#calculators">Explore Tools</a>
 </header>
 
 <main>
-  <section class="hero">
-    <p class="eyebrow">FORMULAS • CALCULATORS • PDF TOOLS</p>
-    <h1>Every useful tool in one place</h1>
-    <p>Convert files, calculate results, and find formulas quickly.</p>
-    <input id="search" placeholder="Search tools and formulas..." oninput="searchTools()">
-  </section>
+<section id="home" class="hero">
+<span class="label">FORMULAS • CALCULATORS • TOOLS</span>
+<h1>Find the formula you need.</h1>
+<p>Simple, accurate tools for study, finance, business and everyday calculations.</p>
+<input id="search" class="search" placeholder="Search calculators, formulas, or tools..." oninput="searchTools()">
+<a class="button" href="#calculators">Explore Calculators</a>
+</section>
 
-  <section id="ai">
-    <p class="eyebrow">WORK WITH AI</p>
-    <h2>AI Tools</h2>
-    <div class="tool-grid">
-      <button class="tool-card" data-tool="AI Summarizer">AI Summarizer</button>
-      <button class="tool-card" data-tool="Translate PDF">Translate PDF</button>
-      <button class="tool-card" data-tool="PDF to Markdown">PDF to Markdown</button>
-      <button class="tool-card" data-tool="OCR PDF">OCR PDF</button>
-    </div>
-  </section>
+<section id="calculators">
+<span class="label">QUICK RESULTS</span><h2>Popular Calculators</h2>
+<div class="grid">
+<article class="card tool"><h3>Percentage Calculator</h3><input id="p1" type="number" placeholder="Percentage"><input id="p2" type="number" placeholder="Number"><button class="button" onclick="percentage()">Calculate</button><p id="pr" class="result"></p></article>
+<article class="card tool"><h3>GST Calculator</h3><input id="g1" type="number" placeholder="Amount"><input id="g2" type="number" value="18"><button class="button" onclick="gst()">Calculate</button><p id="gr" class="result"></p></article>
+<article class="card tool"><h3>EMI Calculator</h3><input id="e1" type="number" placeholder="Loan amount"><input id="e2" type="number" value="10"><input id="e3" type="number" value="12"><button class="button" onclick="emi()">Calculate</button><p id="er" class="result"></p></article>
+<article class="card tool"><h3>Age Calculator</h3><input id="dob" type="date"><button class="button" onclick="age()">Calculate</button><p id="ar" class="result"></p></article>
+</div>
+</section>
 
-  <section id="formulas" class="light">
-    <p class="eyebrow">LEARN BETTER</p>
-    <h2>Formula Library</h2>
-    <div class="tool-grid">
-      <button class="tool-card" data-tool="Excel formulas">Excel</button>
-      <button class="tool-card" data-tool="Google Sheets formulas">Google Sheets</button>
-      <button class="tool-card" data-tool="GST formulas">GST</button>
-      <button class="tool-card" data-tool="Finance formulas">Finance</button>
-    </div>
-  </section>
-
-  <section id="calculators">
-    <p class="eyebrow">QUICK RESULTS</p>
-    <h2>Calculators</h2>
-    <div class="calculator-grid">
-      <article class="calculator">
-        <h3>Percentage</h3>
-        <input id="percent" type="number" placeholder="Percentage">
-        <input id="number" type="number" placeholder="Number">
-        <button onclick="percentage()">Calculate</button>
-        <p id="percentageResult"></p>
-      </article>
-
-      <article class="calculator">
-        <h3>GST</h3>
-        <input id="amount" type="number" placeholder="Amount">
-        <input id="gstRate" type="number" value="18" placeholder="GST rate">
-        <button onclick="gst()">Calculate</button>
-        <p id="gstResult"></p>
-      </article>
-
-      <article class="calculator">
-        <h3>EMI</h3>
-        <input id="loan" type="number" placeholder="Loan amount">
-        <input id="interest" type="number" placeholder="Annual interest %">
-        <input id="months" type="number" placeholder="Months">
-        <button onclick="emi()">Calculate</button>
-        <p id="emiResult"></p>
-      </article>
-    </div>
-  </section>
-
-  <section id="converters" class="light">
-    <p class="eyebrow">CONVERT EASILY</p>
-    <h2>PDF Converters</h2>
-    <div class="tool-grid">
-      <button class="tool-card" data-tool="Merge PDF">Merge PDF</button>
-      <button class="tool-card" data-tool="Split PDF">Split PDF</button>
-      <button class="tool-card" data-tool="Compress PDF">Compress PDF</button>
-      <button class="tool-card" data-tool="JPG to PDF">JPG to PDF</button>
-      <button class="tool-card" data-tool="Word to PDF">Word to PDF</button>
-      <button class="tool-card" data-tool="Excel to PDF">Excel to PDF</button>
-      <button class="tool-card" data-tool="PDF to JPG">PDF to JPG</button>
-      <button class="tool-card" data-tool="PDF to Word">PDF to Word</button>
-      <button class="tool-card" data-tool="PDF to Excel">PDF to Excel</button>
-      <button class="tool-card" data-tool="Rotate PDF">Rotate PDF</button>
-      <button class="tool-card" data-tool="Watermark PDF">Watermark PDF</button>
-      <button class="tool-card" data-tool="Protect PDF">Protect PDF</button>
-      <button class="tool-card" data-tool="Unlock PDF">Unlock PDF</button>
-      <button class="tool-card" data-tool="Redact PDF">Redact PDF</button>
-      <button class="tool-card" data-tool="Compare PDF">Compare PDF</button>
-    </div>
-  </section>
-
-  <section id="business">
-    <p class="eyebrow">WORK SMARTER</p>
-    <h2>Business Tools</h2>
-    <div class="tool-grid">
-      <button class="tool-card" data-tool="Invoice">Invoice</button>
-      <button class="tool-card" data-tool="Profit Margin">Profit Margin</button>
-      <button class="tool-card" data-tool="Salary Calculator">Salary Calculator</button>
-      <button class="tool-card" data-tool="Break-even Calculator">Break-even Calculator</button>
-    </div>
-  </section>
-
-  <div id="toolPanel" class="tool-panel" hidden></div>
+<section id="formulas" class="light"><span class="label">LEARN BETTER</span><h2>Formula Library</h2><div class="pills"><div class="pill">Excel</div><div class="pill">Google Sheets</div><div class="pill">GST</div><div class="pill">Finance</div></div></section>
+<section id="business"><span class="label">WORK SMARTER</span><h2>Business Tools</h2><div class="pills"><div class="pill">Invoice</div><div class="pill">Profit Margin</div><div class="pill">Salary</div><div class="pill">Break-even</div></div></section>
+<section id="converters" class="light"><span class="label">CONVERT EASILY</span><h2>Converters</h2><div class="pills"><div class="pill">Currency</div><div class="pill">Length</div><div class="pill">Weight</div><div class="pill">Temperature</div></div></section>
+<section id="about" class="about"><span class="label">WHY GETFORMULAS?</span><h2>Tools made for everyday needs.</h2><p>Fast results, simple explanations and free practical tools.</p></section>
+<section id="contact"><span class="label">GET IN TOUCH</span><h2>Send an enquiry</h2><form onsubmit="sendEnquiry(event)"><input required placeholder="Your name"><input required type="email" placeholder="Your email"><textarea required placeholder="Your message"></textarea><button class="button">Submit enquiry</button><p id="success" class="result"></p></form></section>
 </main>
 
-<script src="script.js"></script>
+<footer><strong>GetFormulas</strong><p>Simple formulas. Accurate tools. Better decisions.</p></footer>
+<script src="script.js?v=5cc34f8"></script>
 </body>
 </html>
