@@ -1,8 +1,3 @@
-:root {
-  --navy: #0b3d91;
-  --purple: #1769e0;
-  --blue: #1769e0;
-  --text: #102a43;
-  --muted: #60758a;
-  --background: #ffffff;
+body {
+  background: linear-gradient(135deg, #6278E8, #6D4BC3);
 }
