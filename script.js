@@ -787,3 +787,40 @@ if (document.readyState === "loading") {
 } else {
   initInteractiveSections();
 }
+function calculatorInput(value) {
+  const display = document.getElementById("calcDisplay");
+
+  if (display.value === "0" && value !== ".") {
+    display.value = value;
+  } else {
+    display.value += value;
+  }
+}
+
+function clearCalculator() {
+  document.getElementById("calcDisplay").value = "0";
+}
+
+function deleteCalculator() {
+  const display = document.getElementById("calcDisplay");
+
+  display.value = display.value.length > 1
+    ? display.value.slice(0, -1)
+    : "0";
+}
+
+function calculateResult() {
+  const display = document.getElementById("calcDisplay");
+
+  try {
+    if (!/^[0-9+\-*/%. ]+$/.test(display.value)) {
+      throw new Error("Invalid input");
+    }
+
+    display.value = Function(
+      `"use strict"; return (${display.value})`
+    )();
+  } catch {
+    display.value = "Error";
+  }
+}
