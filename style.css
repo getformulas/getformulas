@@ -187,3 +187,14 @@ body {
 .calc-buttons .zero {
   grid-column: span 2;
 }
+.virtual-calculator {
+  ...
+}
+
+.calc-display {
+  ...
+}
+
+.calc-buttons {
+  ...
+}
