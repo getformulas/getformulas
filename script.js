@@ -824,3 +824,50 @@ function calculateResult() {
     display.value = "Error";
   }
 }
+function calculatorInput(value) {
+  const display = document.getElementById("calcDisplay");
+
+  if (!display) return;
+
+  if (display.value === "Error") {
+    display.value = "0";
+  }
+
+  if (display.value === "0" && value !== ".") {
+    display.value = value;
+  } else {
+    display.value += value;
+  }
+}
+
+function clearCalculator() {
+  const display = document.getElementById("calcDisplay");
+  if (display) display.value = "0";
+}
+
+function deleteCalculator() {
+  const display = document.getElementById("calcDisplay");
+  if (!display) return;
+
+  display.value =
+    display.value.length > 1
+      ? display.value.slice(0, -1)
+      : "0";
+}
+
+function calculateResult() {
+  const display = document.getElementById("calcDisplay");
+  if (!display) return;
+
+  try {
+    if (!/^[0-9+\-*/%. ]+$/.test(display.value)) {
+      throw new Error("Invalid calculation");
+    }
+
+    display.value = Function(
+      '"use strict"; return (' + display.value + ')'
+    )();
+  } catch (error) {
+    display.value = "Error";
+  }
+}
