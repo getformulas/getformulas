@@ -871,3 +871,63 @@ function calculateResult() {
     display.value = "Error";
   }
 }
+{
+  name: "COUNT",
+  syntax: "=COUNT(value1, [value2], ...)",
+  example: "=COUNT(A1:A10)",
+  use: "Counts cells containing numbers."
+},
+{
+  name: "COUNTA",
+  syntax: "=COUNTA(value1, [value2], ...)",
+  example: "=COUNTA(A1:A10)",
+  use: "Counts non-empty cells."
+},
+{
+  name: "COUNTBLANK",
+  syntax: "=COUNTBLANK(range)",
+  example: "=COUNTBLANK(A1:A10)",
+  use: "Counts blank cells."
+},
+{
+  name: "SUMIF",
+  syntax: "=SUMIF(range, criteria, [sum_range])",
+  example: '=SUMIF(A1:A10, ">50", B1:B10)',
+  use: "Adds values that meet one condition."
+},
+{
+  name: "SUMIFS",
+  syntax: "=SUMIFS(sum_range, criteria_range1, criteria1, ...)",
+  example: '=SUMIFS(C2:C20, A2:A20, "Paid", B2:B20, ">100")',
+  use: "Adds values matching multiple conditions."
+},
+{
+  name: "AVERAGEIF",
+  syntax: "=AVERAGEIF(range, criteria, [average_range])",
+  example: '=AVERAGEIF(A1:A10, ">50")',
+  use: "Calculates an average using one condition."
+},
+{
+  name: "AVERAGEIFS",
+  syntax: "=AVERAGEIFS(average_range, criteria_range1, criteria1, ...)",
+  example: '=AVERAGEIFS(C2:C20, A2:A20, "Sales")',
+  use: "Calculates an average using multiple conditions."
+},
+{
+  name: "MAXIFS",
+  syntax: "=MAXIFS(max_range, criteria_range1, criteria1, ...)",
+  example: '=MAXIFS(C2:C20, A2:A20, "Paid")',
+  use: "Returns the largest value matching conditions."
+},
+{
+  name: "MINIFS",
+  syntax: "=MINIFS(min_range, criteria_range1, criteria1, ...)",
+  example: '=MINIFS(C2:C20, A2:A20, "Paid")',
+  use: "Returns the smallest value matching conditions."
+},
+{
+  name: "PRODUCT",
+  syntax: "=PRODUCT(number1, [number2], ...)",
+  example: "=PRODUCT(A1:A5)",
+  use: "Multiplies numbers together."
+}
