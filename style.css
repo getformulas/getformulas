@@ -253,3 +253,8 @@ body {
 .calc-buttons .zero {
   grid-column: span 2;
 }
+.calc-buttons .zero {
+  grid-column: span 2;
+}
+</style>
+</html>
