@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Virtual Calculator | GetFormulas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html">GetFormulas</a>
+  <a class="button" href="index.html">Back to website</a>
+</header>
+
+<main class="calculator-page">
+  <p class="label">EVERYDAY TOOL</p>
+  <h1>Virtual Calculator</h1>
+
+  <div class="real-calculator">
+    <input id="calcDisplay" value="0" readonly>
+
+    <div class="real-buttons">
+      <button onclick="clearCalc()">C</button>
+      <button onclick="deleteCalc()">⌫</button>
+      <button onclick="inputCalc('%')">%</button>
+      <button class="operator" onclick="inputCalc('/')">÷</button>
+
+      <button onclick="inputCalc('7')">7</button>
+      <button onclick="inputCalc('8')">8</button>
+      <button onclick="inputCalc('9')">9</button>
+      <button class="operator" onclick="inputCalc('*')">×</button>
+
+      <button onclick="inputCalc('4')">4</button>
+      <button onclick="inputCalc('5')">5</button>
+      <button onclick="inputCalc('6')">6</button>
+      <button class="operator" onclick="inputCalc('-')">−</button>
+
+      <button onclick="inputCalc('1')">1</button>
+      <button onclick="inputCalc('2')">2</button>
+      <button onclick="inputCalc('3')">3</button>
+      <button class="operator" onclick="inputCalc('+')">+</button>
+
+      <button class="zero" onclick="inputCalc('0')">0</button>
+      <button onclick="inputCalc('.')">.</button>
+      <button class="equals" onclick="resultCalc()">=</button>
+    </div>
+  </div>
+</main>
+
+<script>
+let expression = "";
+
+function inputCalc(value) {
+  const display = document.getElementById("calcDisplay");
+
+  if (display.value === "Error") {
+    expression = "";
+  }
+
+  expression += value;
+  display.value = expression;
+}
+
+function clearCalc() {
+  expression = "";
+  document.getElementById("calcDisplay").value = "0";
+}
+
+function deleteCalc() {
+  expression = expression.slice(0, -1);
+  document.getElementById("calcDisplay").value = expression || "0";
+}
+
+function resultCalc() {
+  const display = document.getElementById("calcDisplay");
+
+  try {
+    if (!/^[0-9+*/%(). -]+$/.test(expression)) {
+      throw new Error("Invalid input");
+    }
+
+    expression = String(Function(
+      `"use strict"; return (${expression})`
+    )());
+
+    display.value = expression;
+  } catch {
+    expression = "";
+    display.value = "Error";
+  }
+}
+
+document.addEventListener("keydown", event => {
+  if ("0123456789+-*/.%".includes(event.key)) {
+    inputCalc(event.key);
+  }
+
+  if (event.key === "Enter") resultCalc();
+  if (event.key === "Escape") clearCalc();
+  if (event.key === "Backspace") deleteCalc();
+});
+</script>
+
+</body>
+</html>
