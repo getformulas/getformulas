@@ -303,3 +303,31 @@ header a[href="#virtual-calculators"]:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 24px #6d4bc355;
 }
+header a[href="#virtual-calculators"] {
+  display: inline-block;
+  padding: 14px 22px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff7a18, #af002d 70%);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 18px #af002d44;
+  transition: transform .25s ease, box-shadow .25s ease;
+  animation: virtualPulse 2.5s infinite;
+}
+
+header a[href="#virtual-calculators"]:hover {
+  color: #fff;
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 14px 28px #af002d66;
+}
+
+@keyframes virtualPulse {
+  0%, 100% {
+    box-shadow: 0 8px 18px #af002d44;
+  }
+  50% {
+    box-shadow: 0 8px 28px #ff7a1888;
+  }
+}
