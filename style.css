@@ -285,3 +285,21 @@ nav {
 .button {
   padding: 10px 16px;
 }
+header a[href="#virtual-calculators"] {
+  display: inline-block;
+  padding: 14px 22px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6278e8, #6d4bc3);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 18px #6d4bc344;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+header a[href="#virtual-calculators"]:hover {
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px #6d4bc355;
+}
