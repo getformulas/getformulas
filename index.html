@@ -35,7 +35,7 @@ footer{background:var(--navy);color:#fff;text-align:center;padding:40px}footer p
 <a href="#business">Business Tools</a><a href="#converters">Converters</a><a href="#about">About</a><a href="#contact">Contact</a>
 </nav>
 <a class="button" href="#calculators">Explore Tools</a>
-<a href="#virtual-calculator">Virtual Calculator</a>
+<a href="#virtual-calculators">Virtual Calculators</a>
 </header>
 
 <main>
@@ -96,19 +96,64 @@ footer{background:var(--navy);color:#fff;text-align:center;padding:40px}footer p
 <section id="converters" class="light"><span class="label">CONVERT EASILY</span><h2>Converters</h2><div class="pills"><div class="pill">Currency</div><div class="pill">Length</div><div class="pill">Weight</div><div class="pill">Temperature</div></div></section>
 <section id="about" class="about"><span class="label">WHY GETFORMULAS?</span><h2>Tools made for everyday needs.</h2><p>Fast results, simple explanations and free practical tools.</p></section>
 <section id="contact"><span class="label">GET IN TOUCH</span><h2>Send an enquiry</h2><form onsubmit="sendEnquiry(event)"><input required placeholder="Your name"><input required type="email" placeholder="Your email"><textarea required placeholder="Your message"></textarea><button class="button">Submit enquiry</button><p id="success" class="result"></p></form></section>
+<section id="virtual-calculators" class="virtual-calculators">
+  <span class="label">CALCULATE INSTANTLY</span>
+  <h2>Virtual Calculators</h2>
+  <p class="section-intro">Fast tools for finance, health, study, and daily use.</p>
+
+  <div class="calculator-grid">
+    <button onclick="openVC('basic')">🧮 Basic Calculator</button>
+    <button onclick="openVC('emi')">💰 EMI Calculator</button>
+    <button onclick="openVC('gst')">🧾 GST Calculator</button>
+    <button onclick="openVC('bmi')">❤️ BMI Calculator</button>
+    <button onclick="openVC('age')">📅 Age Calculator</button>
+    <button onclick="openVC('percent')">📊 Percentage Calculator</button>
+  </div>
+
+  <div id="vc-panel" class="calculator-panel"></div>
+</section>
+
+<style>
+.virtual-calculators{text-align:center;padding:70px 6%;background:#f5f7ff}
+.virtual-calculators h2{font-size:42px;color:#10182f}
+.section-intro{color:#667085;font-size:18px}
+.calculator-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.calculator-grid button{padding:25px;border:0;border-radius:16px;background:#fff;color:#17213d;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px #0001}
+.calculator-grid button:hover{transform:translateY(-4px);box-shadow:0 12px 25px #6d4bc344}
+.calculator-panel{max-width:560px;margin:30px auto;padding:25px;background:#fff;border-radius:16px;text-align:left}
+.calculator-panel input{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccd3e2;border-radius:8px}
+.calculator-panel button{padding:12px 18px;border:0;border-radius:8px;background:#6d4bc3;color:#fff;cursor:pointer}
+@media(max-width:700px){.calculator-grid{grid-template-columns:1fr}}
+</style>
+
+<script>
+function openVC(type){
+  const p=document.getElementById("vc-panel");
+  const fields={
+    basic:["Basic Calculator","First number","Second number","basicCalc"],
+    emi:["EMI Calculator","Loan amount","Annual interest rate (%)","Loan months","emiCalc"],
+    gst:["GST Calculator","Amount","GST rate (%)","gstCalc"],
+    bmi:["BMI Calculator","Weight (kg)","Height (cm)","bmiCalc"],
+    age:["Age Calculator","Date of birth","ageCalc"],
+    percent:["Percentage Calculator","Percentage","Value","percentCalc"]
+  }[type];
+
+  p.innerHTML=`<h3>${fields[0]}</h3>`+
+    fields.slice(1,-1).map((x,i)=>`<input id="vc${i}" type="${type==="age"?"date":"number"}" placeholder="${x}">`).join("")+
+    `<button onclick="${fields.at(-1)}()">Calculate</button><p id="vcResult"></p>`;
+}
+function basicCalc(){let a=+vc0.value,b=+vc1.value;vcResult.textContent=`Sum: ${a+b} | Difference: ${a-b} | Product: ${a*b}`;}
+function emiCalc(){let p=+vc0.value,r=+vc1.value/1200,n=+vc2.value,m=r?p*r*(1+r)**n/((1+r)**n-1):p/n;vcResult.textContent=`Monthly EMI: ₹${m.toFixed(2)}`;}
+function gstCalc(){let a=+vc0.value,r=+vc1.value,t=a*r/100;vcResult.textContent=`GST: ₹${t.toFixed(2)} | Total: ₹${(a+t).toFixed(2)}`;}
+function bmiCalc(){let b=+vc0.value,h=+vc1.value/100;vcResult.textContent=`BMI: ${(b/(h*h)).toFixed(2)}`;}
+function ageCalc(){let d=new Date(vc0.value),t=new Date();vcResult.textContent=`Age: ${t.getFullYear()-d.getFullYear()} years`;}
+function percentCalc(){vcResult.textContent=`Result: ${(+vc0.value*+vc1.value/100).toFixed(2)}`;}
+</script>
 </main>
 
 <footer><strong>GetFormulas</strong><p>Simple formulas. Accurate tools. Better decisions.</p></footer>
 <script src="script.js?v=5cc34f8"></script>
 </body>
 </html>
-<footer>
-  <strong>GetFormulas</strong>
-  <p>Simple formulas. Accurate tools. Better decisions.</p>
-  <p>© 2026 GetFormulas. All rights reserved.</p>
-  <p>
-    <a href="privacy.html">Privacy Policy</a> |
-    <a href="terms.html">Terms of Use</a> |
-    <a href="contact.html">Contact</a>
-  </p>
-</footer>
+
+ 
