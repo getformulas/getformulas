@@ -134,7 +134,7 @@ function openVC(type){
     emi:["EMI Calculator","Loan amount","Annual interest rate (%)","Loan months","emiCalc"],
     gst:["GST Calculator","Amount","GST rate (%)","gstCalc"],
     bmi:["BMI Calculator","Weight (kg)","Height (cm)","bmiCalc"],
-    age:["Age Calculator","Date of birth","ageCalc"],
+    age:["Age Difference Calculator","Start date","End date","ageDifferenceCalc"],
     percent:["Percentage Calculator","Percentage","Value","percentCalc"]
   }[type];
 
@@ -146,7 +146,25 @@ function basicCalc(){let a=+vc0.value,b=+vc1.value;vcResult.textContent=`Sum: ${
 function emiCalc(){let p=+vc0.value,r=+vc1.value/1200,n=+vc2.value,m=r?p*r*(1+r)**n/((1+r)**n-1):p/n;vcResult.textContent=`Monthly EMI: ₹${m.toFixed(2)}`;}
 function gstCalc(){let a=+vc0.value,r=+vc1.value,t=a*r/100;vcResult.textContent=`GST: ₹${t.toFixed(2)} | Total: ₹${(a+t).toFixed(2)}`;}
 function bmiCalc(){let b=+vc0.value,h=+vc1.value/100;vcResult.textContent=`BMI: ${(b/(h*h)).toFixed(2)}`;}
-function ageCalc(){let d=new Date(vc0.value),t=new Date();vcResult.textContent=`Age: ${t.getFullYear()-d.getFullYear()} years`;}
+function ageDifferenceCalc() {
+  const start = new Date(document.getElementById("vc0").value);
+  const end = new Date(document.getElementById("vc1").value);
+  const result = document.getElementById("vcResult");
+
+  if (isNaN(start) || isNaN(end) || end < start) {
+    result.textContent = "Enter valid dates. End date must be after start date.";
+    return;
+  }
+
+  const days = Math.floor((end - start) / 86400000);
+  const years = end.getFullYear() - start.getFullYear();
+  const months = (end.getMonth() - start.getMonth() + 12) % 12;
+
+  result.innerHTML =
+    `${years} years, ${months} months<br>` +
+    `Total: ${days} days | ${days * 24} hours | ` +
+    `${days * 1440} minutes | ${days * 86400} seconds`;
+}
 function percentCalc(){vcResult.textContent=`Result: ${(+vc0.value*+vc1.value/100).toFixed(2)}`;}
 </script>
 </main>
