@@ -430,7 +430,17 @@ const otherFormulas = {
       ["IF", '=IF(B2>=50,"Pass","Fail")', "Returns Pass when B2 is at least 50."],
       ["IFERROR", '=IFERROR(A2/B2,"Check values")', "Shows a message when a calculation fails."],
       ["COUNTA", "=COUNTA(A1:A10)", "Counts nonempty cells."],
-      ["TODAY", "=TODAY()", "Returns the current date."]
+   ["TODAY", "=TODAY()", "Returns the current date."],
+["VLOOKUP", "=VLOOKUP(E2,A2:C20,3,FALSE)", "Finds a value in a table and returns the matching result."],
+["HLOOKUP", "=HLOOKUP(B1,A1:G3,3,FALSE)", "Searches across the first row and returns a matching value."],
+["INDEX", "=INDEX(B2:B20,5)", "Returns a value from a specific position."],
+["MATCH", "=MATCH(\"Apple\",A2:A20,0)", "Returns the position of a matching value."],
+["IFERROR", "=IFERROR(A2/B2,\"Invalid\")", "Shows a custom result when a formula has an error."],
+["REGEXMATCH", "=REGEXMATCH(A2,\"gmail.com\")", "Checks whether text matches a pattern."],
+["REGEXEXTRACT", "=REGEXEXTRACT(A2,\"@(.*)\")", "Extracts matching text from a cell."],
+["REGEXREPLACE", "=REGEXREPLACE(A2,\"[0-9]\",\"\")", "Replaces text matching a pattern."],
+["SPLIT", "=SPLIT(A2,\",\")", "Splits text into separate cells."],
+["JOIN", "=JOIN(\", \",A2:A5)", "Combines multiple values into one text string."]
     ]
   },
   "GST": {
