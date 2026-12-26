@@ -331,3 +331,46 @@ header a[href="#virtual-calculators"]:hover {
     box-shadow: 0 8px 28px #ff7a1888;
   }
 }
+header a[href="#virtual-calculators"] {
+  position: relative;
+  display: inline-block;
+  padding: 9px 15px;
+  border-radius: 7px;
+  background: linear-gradient(120deg, #ff7a18, #af002d, #ff7a18);
+  background-size: 200% auto;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  animation: liveButton 2.2s linear infinite;
+  transition: transform .2s ease;
+}
+
+header a[href="#virtual-calculators"]::after {
+  content: "LIVE";
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  padding: 2px 5px;
+  border-radius: 8px;
+  background: #e53935;
+  color: #fff;
+  font-size: 9px;
+  font-weight: bold;
+  animation: liveBadge 1s ease-in-out infinite;
+}
+
+header a[href="#virtual-calculators"]:hover {
+  color: #fff;
+  transform: scale(1.08);
+}
+
+@keyframes liveButton {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes liveBadge {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .45; transform: scale(.85); }
+}
