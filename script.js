@@ -440,7 +440,15 @@ const otherFormulas = {
 ["REGEXEXTRACT", "=REGEXEXTRACT(A2,\"@(.*)\")", "Extracts matching text from a cell."],
 ["REGEXREPLACE", "=REGEXREPLACE(A2,\"[0-9]\",\"\")", "Replaces text matching a pattern."],
 ["SPLIT", "=SPLIT(A2,\",\")", "Splits text into separate cells."],
-["JOIN", "=JOIN(\", \",A2:A5)", "Combines multiple values into one text string."]
+["JOIN", "=JOIN(", ",A2:A5)", "Combines multiple values into one text string."],
+  ["MAX", "=MAX(A1:A10)", "Returns the largest value."],
+["MIN", "=MIN(A1:A10)", "Returns the smallest value."],
+["ROUND", "=ROUND(A1,2)", "Rounds a number to two decimal places."],
+["LEFT", "=LEFT(A2,5)", "Returns characters from the left side."],
+["RIGHT", "=RIGHT(A2,5)", "Returns characters from the right side."],
+["LEN", "=LEN(A2)", "Counts characters in a cell."],
+["TRIM", "=TRIM(A2)", "Removes extra spaces from text."],
+["TEXTJOIN", '=TEXTJOIN(", ",TRUE,A2:A5)', "Joins text values together."]  
     ]
   },
   "GST": {
