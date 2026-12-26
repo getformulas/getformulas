@@ -8,14 +8,15 @@
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
   <header>
     <a class="brand" href="#home">GetFormulas</a>
 
     <nav aria-label="Main navigation">
       <a href="#home">Home</a>
+      <a href="#formulas">Formulas</a>
       <a href="#directory">Calculators</a>
-      <a href="#directory">Categories</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -31,7 +32,14 @@
       <input id="search" type="search"
              placeholder="Search mortgage, BMI, percentage…">
 
-      <a class="action" href="#directory">Explore categories</a>
+      <a class="action" href="#directory">Explore Calculators</a>
+    </section>
+
+    <section id="formulas">
+      <span class="eyebrow">LEARN BETTER</span>
+      <h2>Formula Library</h2>
+      <p>Explore calculation methods and formulas by opening a calculator.</p>
+      <a class="action" href="#directory">Browse Formulas</a>
     </section>
 
     <section id="workspace" hidden>
@@ -48,10 +56,8 @@
 
     <section id="directory">
       <span class="eyebrow">EXPLORE TOOLS</span>
-      <h2>Calculator directory</h2>
-
+      <h2>Calculator Directory</h2>
       <div id="categories"></div>
-
       <p id="empty" hidden>No matching calculators.</p>
     </section>
 
@@ -72,11 +78,9 @@
   <footer>
     <strong>GetFormulas</strong>
     <p>Simple formulas. Accurate tools. Better decisions.</p>
-
     <a href="privacy.html">Privacy Policy</a> ·
     <a href="terms.html">Terms of Use</a> ·
     <a href="#contact">Contact</a>
-
     <p>© 2026 GetFormulas. All rights reserved.</p>
   </footer>
 </body>
