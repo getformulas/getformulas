@@ -262,3 +262,26 @@ style.css {
     padding: 55px 5%;
   }
 }
+header {
+  min-height: 64px;
+  padding: 8px 5%;
+  gap: 18px;
+}
+
+.brand {
+  font-size: 22px;
+  gap: 8px;
+}
+
+.brand img {
+  width: 48px;
+  height: 38px;
+}
+
+nav {
+  gap: 16px;
+}
+
+.button {
+  padding: 10px 16px;
+}
