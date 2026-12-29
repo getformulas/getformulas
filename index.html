@@ -84,6 +84,104 @@
     <a href="terms.html">Terms of Use</a> ·
     <a href="#contact">Contact</a>
     <p>© 2026 GetFormulas. All rights reserved.</p>
-  </footer>
+    </footer>
+
+  <style>
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #e5eaff;
+      --bg: #101625;
+      --line: #364159;
+      --accent: #b6a0ff;
+    }
+
+    html[data-theme="dark"] body,
+    html[data-theme="dark"] section {
+      background: #101625;
+      color: #e5eaff;
+    }
+
+    html[data-theme="dark"] header,
+    html[data-theme="dark"] .panel,
+    html[data-theme="dark"] .tool,
+    html[data-theme="dark"] input,
+    html[data-theme="dark"] select,
+    html[data-theme="dark"] textarea {
+      background: #1c263b;
+      color: #e5eaff;
+      border-color: #364159;
+    }
+
+    html[data-theme="dark"] .hero {
+      background: linear-gradient(135deg, #17233c, #30204d);
+    }
+
+    html[data-theme="dark"] header a,
+    html[data-theme="dark"] .brand {
+      color: #e5eaff;
+    }
+
+    html[data-theme="dark"] footer {
+      background: #0b1020;
+      color: #e5eaff;
+    }
+
+    #theme-toggle {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: 1px solid var(--line, #d8deeb);
+      border-radius: 50%;
+      background: transparent;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    html[data-theme="dark"] #theme-toggle {
+      background: #26324a;
+      color: #ffd76b;
+    }
+  </style>
+
+  <script>
+    (function () {
+      const button = document.getElementById("theme-toggle");
+      if (!button) return;
+
+      const root = document.documentElement;
+
+      function setTheme(theme) {
+        const dark = theme === "dark";
+
+        root.dataset.theme = theme;
+        button.textContent = dark ? "☀️" : "🌙";
+        button.setAttribute("aria-pressed", String(dark));
+        button.setAttribute(
+          "aria-label",
+          dark ? "Enable light mode" : "Enable dark mode"
+        );
+      }
+
+      let saved = "light";
+
+      try {
+        saved = localStorage.getItem("getformulas-theme") || "light";
+      } catch {}
+
+      setTheme(saved === "dark" ? "dark" : "light");
+
+      button.onclick = function () {
+        const theme = root.dataset.theme === "dark"
+          ? "light"
+          : "dark";
+
+        setTheme(theme);
+
+        try {
+          localStorage.setItem("getformulas-theme", theme);
+        } catch {}
+      };
+    })();
+  </script>
 </body>
 </html>
