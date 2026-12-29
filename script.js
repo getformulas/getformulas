@@ -919,9 +919,13 @@ function render() {
   const q = search.value.trim().toLowerCase();
 
   Object.entries(directory).forEach(([category, list]) => {
-    const names = list.split("|").filter(name =>
-      name.toLowerCase().includes(q)
-    );
+    const dateTools = ["Age", "Date", "Day Counter", "Day of the Week"];
+
+const names = list.split("|").filter(name =>
+  (Object.prototype.hasOwnProperty.call(tools, name) ||
+   dateTools.includes(name)) &&
+  name.toLowerCase().includes(q)
+);
 
     if (!names.length) return;
 
