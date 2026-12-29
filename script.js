@@ -1239,3 +1239,126 @@ render();
     } catch {}
   });
 })();
+// Load after script.js. Uses its define(), positive() and nonnegative() helpers.
+define("HELOC", "Drawn balance|Annual interest (%)",
+  "Interest-only monthly payment = balance × annual rate / 1200. Principal remains due.",
+  (p,r)=>{nonnegative(p,r); return {"Monthly interest only":p*r/1200,"Principal outstanding":p};});
+define("Debt Consolidation", "Combined balance|Annual interest (%)|Months",
+  "Fixed-rate consolidation payment, excluding fees.", loan);
+define("UK Mortgage|Canadian Mortgage", "Principal|Annual nominal rate (%)|Months",
+  "Illustrative monthly amortization using a monthly rate of annual rate / 12. Local compounding conventions may differ.", loan);
+define("Rent vs Buy", "Monthly rent|Monthly ownership cost|Years",
+  "Simple cash outlay comparison. Excludes appreciation, equity and transaction costs.",
+  (r,o,y)=>{nonnegative(r,o,y);return {"Rent outlay":r*y*12,"Ownership outlay":o*y*12,"Difference":(o-r)*y*12};});
+define("Lease|Auto Lease", "Capitalized cost|Residual value|Months|Money factor|Monthly tax",
+  "Estimated payment = (cost − residual) / months + (cost + residual) × money factor + tax.",
+  (c,v,n,f,t)=>{nonnegative(c,v,f,t);positive(n);if(v>c)throw Error("Residual exceeds cost.");return {"Monthly payment":(c-v)/n+(c+v)*f+t};});
+define("APR", "Amount financed after upfront fees|Monthly payment|Number of payments",
+  "Estimated nominal annual percentage rate from equal end-of-month payments. Actual disclosure rules vary.",
+  (p,m,n)=>{
+    positive(p,m,n);
+    if(!Number.isInteger(n)||n>1200)throw Error("Enter 1–1200 whole payments.");
+    if(m*n<p)throw Error("This estimate supports nonnegative rates.");
+    const pv=r=>r===0?m*n:m*(-Math.expm1(-n*Math.log1p(r)))/r;
+    let lo=0,hi=1;
+    while(pv(hi)>p && hi<1024)hi*=2;
+    if(pv(hi)>p)throw Error("Rate outside supported range.");
+    for(let i=0;i<100;i++){const mid=(lo+hi)/2;if(pv(mid)>p)lo=mid;else hi=mid;}
+    return {"Estimated APR (%)":(lo+hi)/2*1200};
+  });
+define("IRR", "Initial investment|Year 1 net cash flow|Year 2 net cash flow|Year 3 net cash flow",
+  "Annual IRR for three nonnegative year-end cash flows. Solves NPV = 0.",
+  (p,a,b,c)=>{
+    positive(p);nonnegative(a,b,c);positive(a+b+c);
+    const npv=r=>-p+a/(1+r)+b/(1+r)**2+c/(1+r)**3;
+    let lo=-0.999999,hi=1;
+    while(npv(hi)>0&&hi<1e8)hi=hi*2+1;
+    if(npv(lo)<0||npv(hi)>0)throw Error("Rate outside supported range.");
+    for(let i=0;i<120;i++){const mid=(lo+hi)/2;if(npv(mid)>0)lo=mid;else hi=mid;}
+    return {"Annual IRR (%)":(lo+hi)*50};
+  });
+define("Income Tax|Marriage Tax|Estate Tax", "Taxable amount|Rate (%)",
+  "Illustrative single-rate tax only. Enter an applicable effective rate. Progressive brackets, exemptions and local rules are excluded.",
+  (p,r)=>{nonnegative(p,r);if(r>100)throw Error("Rate exceeds 100%.");return {"Illustrative tax":p*r/100};});
+define("RMD", "Prior year end balance|Applicable distribution factor",
+  "Illustrative required distribution = prior year-end balance / applicable IRS factor. Verify eligibility and the correct table independently.",
+  (p,f)=>{nonnegative(p);positive(f);return {"Estimated distribution":p/f};});
+define("Social Security", "Monthly benefit supplied by agency|Months of payments",
+  "Total benefits at a constant monthly amount. Does not determine eligibility or benefit amount.",
+  (p,n)=>{nonnegative(p,n);return {"Total benefits":p*n};});
+define("BMR", "Weight (kg)|Height (cm)|Age (years)|Equation constant (5 or -161)",
+  "Mifflin–St Jeor resting energy estimate = 10w + 6.25h − 5age + constant. Adult estimate.",
+  (w,h,a,k)=>{positive(w,h,a);if(a<18||![5,-161].includes(k))throw Error("Use adult age and constant 5 or -161.");return {"Estimated kcal/day":10*w+6.25*h-5*a+k};});
+define("TDEE", "Resting kcal per day|Activity multiplier",
+  "Estimated total daily energy = resting energy × activity multiplier.",
+  (b,m)=>{positive(b,m);return {"Estimated kcal/day":b*m};});
+define("Macro", "Daily kcal|Protein %|Carbohydrate %|Fat %",
+  "Protein and carbohydrate supply about 4 kcal/g, fat about 9 kcal/g.",
+  (c,p,h,f)=>{positive(c);nonnegative(p,h,f);if(Math.abs(p+h+f-100)>0.01)throw Error("Percentages must total 100.");return {"Protein (g)":c*p/400,"Carbohydrate (g)":c*h/400,"Fat (g)":c*f/900};});
+define("Calorie", "Protein grams|Carbohydrate grams|Fat grams",
+  "Estimated energy = 4 × protein + 4 × carbohydrate + 9 × fat.",
+  (p,c,f)=>{nonnegative(p,c,f);return {"Estimated kcal":4*p+4*c+9*f};});
+define("Lean Body Mass|Body Fat", "Weight (kg)|Body fat (%)",
+  "Lean mass = weight × (1 − body fat fraction). Body fat mass = weight × fraction.",
+  (w,f)=>{positive(w);nonnegative(f);if(f>100)throw Error("Invalid percentage.");return {"Lean mass (kg)":w*(1-f/100),"Fat mass (kg)":w*f/100};});
+define("Healthy Weight|Overweight", "Height (cm)|Weight (kg)",
+  "Adult BMI screening and reference weight range for BMI 18.5–24.9. Individual health needs vary.",
+  (h,w)=>{positive(h,w);const m=h/100;return {"BMI":w/m**2,"Reference lower kg":18.5*m*m,"Reference upper kg":24.9*m*m};});
+define("Ideal Weight", "Height (cm)|Reference BMI",
+  "Reference weight = chosen BMI × height in metres squared. This is not an individual treatment target.",
+  (h,b)=>{positive(h,b);return {"Reference weight (kg)":b*(h/100)**2};});
+define("Calories Burned", "MET value|Weight (kg)|Minutes",
+  "Estimated gross kcal = MET × 3.5 × weight / 200 × minutes.",
+  (m,w,t)=>{positive(m,w);nonnegative(t);return {"Estimated kcal":m*3.5*w/200*t};});
+define("Target Heart Rate", "Age|Intensity (%)",
+  "Rough estimate = (220 − age) × intensity. Individual maximum heart rate varies substantially.",
+  (a,i)=>{positive(a,i);if(a>=220||i>100)throw Error("Invalid inputs.");return {"Estimated bpm":(220-a)*i/100};});
+define("Scientific Notation", "Number",
+  "Express a number in scientific notation. Result uses the JavaScript numeric range.",
+  n=>{const e=n===0?0:Math.floor(Math.log10(Math.abs(n)));return {"Exponent":e,"Coefficient":n/10**e};});
+define("Basic|Long Division|Fraction", "Numerator|Denominator",
+  "Quotient = numerator / denominator.",
+  (a,b)=>{if(!b)throw Error("Denominator cannot be zero.");return {"Quotient":a/b};});
+define("Average", "First value|Second value|Third value",
+  "Arithmetic mean of three values.",(a,b,c)=>({"Mean":(a+b+c)/3}));
+define("Standard Deviation", "Value 1|Value 2|Value 3",
+  "Sample standard deviation of three values.",
+  (a,b,c)=>{const m=(a+b+c)/3;return {"Sample standard deviation":Math.sqrt(((a-m)**2+(b-m)**2+(c-m)**2)/2)};});
+define("Statistics|Mean Median Mode Range", "Value 1|Value 2|Value 3",
+  "Summary of three values. Mode is omitted when all values are distinct.",
+  (a,b,c)=>{const v=[a,b,c].sort((x,y)=>x-y);const out={"Mean":(a+b+c)/3,"Median":v[1],"Range":v[2]-v[0]};if(a===b||a===c)out["Mode"]=a;else if(b===c)out["Mode"]=b;return out;});
+define("Surface Area", "Cube side length",
+  "Surface area of a cube = 6 × side².",a=>{positive(a);return {"Square units":6*a*a};});
+define("Least Common Multiple|Greatest Common Factor|Common Factor", "Integer A|Integer B",
+  "GCD uses Euclid's algorithm. LCM = |a × b| / GCD.",
+  (a,b)=>{if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||(!a&&!b))throw Error("Enter safe integers, at least one nonzero.");let x=Math.abs(a),y=Math.abs(b);while(y){[x,y]=[y,x%y];}return {"GCD":x,"LCM":Math.abs(a/x*b)};});
+define("Grade", "Marks obtained|Total marks",
+  "Percentage = obtained / total × 100. Letter grades depend on your institution.",
+  (a,b)=>{nonnegative(a);positive(b);if(a>b)throw Error("Marks exceed total.");return {"Percentage":a/b*100};});
+define("Hours|Time Duration", "Hours|Minutes|Seconds",
+  "Convert a duration into total seconds and decimal hours.",
+  (h,m,s)=>{nonnegative(h,m,s);return {"Total seconds":3600*h+60*m+s,"Total hours":h+m/60+s/3600};});
+define("Time Card", "Hours worked|Hourly rate",
+  "Gross pay before deductions = hours × hourly rate.",
+  (h,r)=>{nonnegative(h,r);return {"Gross pay":h*r};});
+define("Voltage Drop", "Current (A)|One-way length (m)|Conductor area (mm²)|Resistivity (ohm mm²/m)",
+  "DC two-conductor voltage drop = 2 × current × length × resistivity / area.",
+  (i,l,a,r)=>{nonnegative(i,l,r);positive(a);return {"Voltage drop (V)":2*i*l*r/a};});
+define("Horsepower|Engine Horsepower", "Power (kW)",
+  "Mechanical horsepower = kW / 0.745699872.",
+  k=>{nonnegative(k);return {"Mechanical hp":k/0.745699872};});
+define("Resistor", "Voltage (V)|Current (A)",
+  "Resistance = voltage / current.",(v,i)=>{positive(i);return {"Resistance (ohms)":v/i};});
+define("Molarity", "Moles of solute|Solution volume (litres)",
+  "Molarity = moles / litres.",(n,v)=>{nonnegative(n);positive(v);return {"mol/L":n/v};});
+define("Molecular Weight", "Mass (g)|Moles",
+  "Molar mass = mass / moles.",(m,n)=>{nonnegative(m);positive(n);return {"g/mol":m/n};});
+define("Bandwidth", "Data transferred (MB)|Seconds",
+  "Throughput in decimal Mbps = MB × 8 / seconds.",
+  (d,t)=>{nonnegative(d);positive(t);return {"Mbps":d*8/t};});
+define("Gas Mileage|Mileage", "Distance|Fuel used",
+  "Fuel economy = distance / fuel used, in your chosen units.",
+  (d,f)=>{nonnegative(d);positive(f);return {"Distance per fuel unit":d/f};});
+
+// Refresh the directory after registering the additional modules.
+render();
