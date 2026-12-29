@@ -1197,3 +1197,41 @@ document.getElementById("back").onclick = () => {
 search.addEventListener("input", render);
 
 render();
+(function () {
+  const toggle = document.getElementById("theme-toggle");
+  if (!toggle) return;
+
+  const root = document.documentElement;
+  let saved = null;
+
+  try {
+    saved = localStorage.getItem("getformulas-theme");
+  } catch {}
+
+  function applyTheme(theme) {
+    const dark = theme === "dark";
+
+    root.dataset.theme = theme;
+    toggle.textContent = dark ? "☀️" : "🌙";
+    toggle.setAttribute(
+      "aria-label",
+      dark ? "Enable light mode" : "Enable dark mode"
+    );
+    toggle.setAttribute("aria-pressed", String(dark));
+    toggle.title = dark ? "Light mode" : "Dark mode";
+  }
+
+  applyTheme(saved === "dark" ? "dark" : "light");
+
+  toggle.addEventListener("click", function () {
+    const theme = root.dataset.theme === "dark"
+      ? "light"
+      : "dark";
+
+    applyTheme(theme);
+
+    try {
+      localStorage.setItem("getformulas-theme", theme);
+    } catch {}
+  });
+})();
