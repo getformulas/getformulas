@@ -60,3 +60,8 @@ body.gf-universe-trial .gf-universe-dialog h2 {color:#f0f2ff;margin:0 0 10px}
 @media(prefers-reduced-motion:reduce) {
  body.gf-universe-trial #home #gf-home-categories button {transition:none}
 }
+body.gf-universe-trial #home .gf-trial-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 28px}
+body.gf-universe-trial #home .gf-trial-quick a{display:grid;gap:5px;text-decoration:none;background:#1a253d;color:#f0f2ff;border:1px solid #354562;border-radius:14px;padding:16px}
+body.gf-universe-trial #home .gf-trial-quick a:hover{border-color:#b49bff}
+body.gf-universe-trial #home .gf-trial-quick span{color:#b9c9e9;font-size:14px}
+@media(max-width:600px){body.gf-universe-trial #home .gf-trial-quick{grid-template-columns:1fr}body.gf-universe-trial #home .gf-trial-quick a{padding:11px 14px}}

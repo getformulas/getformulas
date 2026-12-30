@@ -88,30 +88,54 @@ const groups = {
     ["Image prompt","Write an image-generation prompt for [subject] in [style]. Specify composition, lighting, colors, aspect ratio and details to avoid."]
   ]
 };
+Object.assign(groups, additionalGroups);
 const categories = ["All prompts", ...Object.keys(groups)];
-const records = Object.entries(groups).flatMap(([category, entries]) => entries.map(([title, prompt]) => ({category, title, prompt})));
+const levels = ["Beginner","Intermediate","Advanced"];
+const records = Object.entries(groups).flatMap(([category, entries]) => entries.map(([title, prompt], i) => ({category, title, prompt, level:levels[Math.min(2,Math.floor(i*3/entries.length))]})));
+records.sort((a,b)=>levels.indexOf(a.level)-levels.indexOf(b.level));
 const categoryRoot = document.getElementById("categories");
 const cards = document.getElementById("cards");
 const search = document.getElementById("search");
-let active = categories[0];
-function render() {
+const level = document.getElementById("level"), more = document.getElementById("more");
+const requested = new URLSearchParams(location.search).get("category");
+let active = categories.includes(requested) ? requested : categories[0], limit = 20;
+function family(category) {
+  if (/^Image generation|^AI photography|^AI art|^AI logos|^AI image|^AI product/.test(category)) return "Images & design";
+  if (/^AI video|^AI animation|^AI 3D|^Audio|^AI music/.test(category)) return "Video & audio";
+  if (/Coding|Web development|Backend|Programming|Research coding|Cybersecurity|automation/.test(category)) return "Coding & technology";
+  if (/Excel|Google Sheets|Mathematics|Science|Engineering|formulas|Education|Data analysis|Data visualization/.test(category)) return "Formulas & learning";
+  if (/Finance|Business|Marketing|SEO|Career|Office|Presentations|Social media/.test(category)) return "Work & business";
+  return "Everyday & creative";
+}
+function renderCategories() {
   categoryRoot.replaceChildren();
-  categories.forEach(category => {
-    const b = document.createElement("button");
-    b.type = "button"; b.textContent = category;
-    b.setAttribute("aria-pressed", String(category === active));
-    b.onclick = () => {active = category; render();};
-    categoryRoot.append(b);
+  const add = (category,parent) => {
+    const b=document.createElement("button");b.type="button";b.textContent=category;
+    b.setAttribute("aria-pressed",String(category===active));
+    b.onclick=()=>{active=category;limit=20;render();categoryRoot.querySelector('[aria-pressed="true"]')?.focus();};
+    parent.append(b);
+  };
+  add(categories[0],categoryRoot);
+  ["Images & design","Video & audio","Coding & technology","Formulas & learning","Work & business","Everyday & creative"].forEach(group=>{
+    const items=categories.slice(1).filter(c=>family(c)===group);
+    const section=document.createElement("details");section.open=items.includes(active);
+    const h=document.createElement("summary");h.textContent=group;section.append(h);
+    const list=document.createElement("div");list.className="category-list";
+    items.forEach(c=>add(c,list));section.append(list);categoryRoot.append(section);
   });
+}
+function render() {
+  renderCategories();
   const q = search.value.trim().toLowerCase();
-  const filtered = records.filter(r => (active === categories[0] || r.category === active) && [r.category,r.title,r.prompt].join(" ").toLowerCase().includes(q));
+  const filtered = records.filter(r => (active === categories[0] || r.category === active) && (level.value==="All" || r.level===level.value) && [r.category,r.title,r.prompt].join(" ").toLowerCase().includes(q));
   document.getElementById("heading").textContent = active;
   document.getElementById("count").textContent = filtered.length + " prompts";
   document.getElementById("empty").hidden = filtered.length > 0;
   cards.replaceChildren();
-  filtered.forEach((r, i) => {
+  more.hidden=filtered.length<=limit;
+  filtered.slice(0,limit).forEach((r, i) => {
     const card = document.createElement("article"); card.className = "prompt";
-    const tag = document.createElement("div"); tag.className = "tag"; tag.textContent = r.category;
+    const tag = document.createElement("div"); tag.className = "tag"; tag.textContent = r.category+" · "+r.level;
     const title = document.createElement("h3"); title.textContent = r.title;
     const hint = document.createElement("p"); hint.textContent = "Edit the text in brackets for your task before copying.";
     const area = document.createElement("textarea"); area.value = r.prompt; area.setAttribute("aria-label", r.title + " prompt");
@@ -130,6 +154,8 @@ function render() {
     card.append(tag,title,hint,area,copy); cards.append(card);
   });
 }
-search.addEventListener("input",render);
+search.addEventListener("input",()=>{limit=20;render();});
+level.addEventListener("change",()=>{limit=20;render();});
+more.addEventListener("click",()=>{limit+=20;render();});
 render();
 

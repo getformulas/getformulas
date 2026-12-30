@@ -8,8 +8,9 @@
 <link rel="canonical" href="https://www.getformulas.in/ai-prompts.html">
 <link rel="icon" type="image/png" sizes="144x144" href="/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-<link rel="stylesheet" href="/ai-prompts.css?v=1">
-<script src="/ai-prompts.js?v=1" defer></script>
+<link rel="stylesheet" href="/ai-prompts.css?v=2">
+<script src="/ai-prompts-more.js?v=2" defer></script>
+<script src="/ai-prompts.js?v=2" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6BLJ0CHESW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6BLJ0CHESW');</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4103170866879401" crossorigin="anonymous"></script>
@@ -18,10 +19,14 @@
 <header><a class="brand" href="/"><img src="/getformulas-logo.png" alt="GetFormulas" width="660" height="170"></a>
 <nav aria-label="Main navigation"><a href="/#home">Home</a><a href="/#formulas">Formulas</a><a href="/#directory">Calculators</a><a href="/ai-prompts.html" aria-current="page">AI Prompts</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav></header>
 <main>
-<section class="hero"><div class="wrap"><div class="eyebrow">GETFORMULAS · AI TOOLS</div><h1>AI Prompt Library</h1><p>Ready-to-use prompts for spreadsheets, formulas, work and study. Edit a prompt and copy it into ChatGPT or your preferred AI assistant.</p>
-<label class="search-label" for="search">Search prompts</label><input type="search" id="search" placeholder="Try XLOOKUP, invoice, Python or study plan"></div></section>
+<section class="hero"><div class="wrap"><div class="eyebrow">GETFORMULAS · AI TOOLS</div><h1>AI Prompt Library</h1><p>Explore editable prompts for images, coding, formulas, business, study and creative work. Browse from beginner to advanced and copy into your preferred AI assistant.</p>
+<div class="quick-links"><a href="/#formulas">Formula library</a><a href="/#directory">Calculators</a><a href="/ai-prompts.html" aria-current="page">AI Prompts</a></div>
+<div class="featured-links"><strong>Explore prompts</strong><a href="?category=Image%20generation%20%C2%B7%20Essentials">AI image generation</a><a href="?category=Web%20development">Web coding</a><a href="?category=AI%20video%20generation">AI video</a><a href="?category=Excel%20formulas">Excel</a></div>
+<label class="search-label" for="search">Search prompts</label><input type="search" id="search" placeholder="Try image, Python, XLOOKUP or study plan"></div></section>
 <div class="wrap library"><aside><h2>Categories</h2><div id="categories" aria-label="Prompt categories"></div></aside>
-<section class="results"><div class="result-head"><div><div class="eyebrow">PROMPT LIBRARY</div><h2 id="heading">All prompts</h2></div><span id="count" aria-live="polite"></span></div><div id="cards"></div><p id="empty" hidden>No matching prompts. Try a different search or category.</p><p id="status" role="status" aria-live="polite"></p></section></div>
+<section class="results"><div class="result-head"><div><div class="eyebrow">PROMPT LIBRARY</div><h2 id="heading">All prompts</h2></div><span id="count" aria-live="polite"></span></div>
+<div class="level-filter"><label for="level">Skill level</label><select id="level"><option value="All">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select><span>Ordered from beginner to advanced</span></div>
+<div id="cards"></div><button id="more" type="button" hidden>Load more prompts</button><p id="empty" hidden>No matching prompts. Try a different search or category.</p><p id="status" role="status" aria-live="polite"></p></section></div>
 </main>
 <footer><a href="/">GetFormulas</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></footer>
 </body></html>

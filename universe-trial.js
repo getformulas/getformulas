@@ -13,7 +13,14 @@
     oldControl?.remove();
     document.getElementById('gf-connection-links')?.closest('.gf-block')?.remove();
     const actions = copy.querySelector('.gf-actions');
-    if (actions) actions.innerHTML = '<a class="gf-home-link" href="#formulas">Explore formulas →</a><a class="gf-home-link" href="#directory">Open calculators</a>';
+    if (actions) actions.innerHTML = '<a class="gf-home-link" href="#formulas">Explore formulas →</a><a class="gf-home-link" href="#directory">Open calculators</a><a class="gf-home-link" href="/ai-prompts.html">AI Prompts →</a>';
+    const sections=home.querySelector('.gf-home-sections');
+    if(sections){
+      const quick=document.createElement('section');quick.className='gf-trial-quick';
+      quick.setAttribute('aria-label','Explore GetFormulas');
+      quick.innerHTML='<a href="#formulas"><strong>ƒ · Formulas</strong><span>Browse subjects and examples</span></a><a href="#directory"><strong>▦ · Calculators</strong><span>Calculate with your own values</span></a><a href="/ai-prompts.html"><strong>✦ · AI Prompts</strong><span>Copy prompts for images, code and more</span></a>';
+      sections.prepend(quick);
+    }
     const chips = document.createElement('div');
     chips.className = 'gf-trial-chips';
     chips.innerHTML = '<span>Try</span>';
