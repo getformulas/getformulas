@@ -6151,3 +6151,93 @@ function enhanceGetFormulasHomepage(){
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',installOrbitalHome);
   else installOrbitalHome();
 })();
+
+
+// Animated mathematical surface for the GetFormulas homepage.
+;(() => {
+  function installLiveGraph() {
+    const hero = document.querySelector('#home .gf-hero-inner');
+    const artwork = hero?.querySelector('.gf-orbital-art, .gf-illustration');
+    if (!hero || !artwork || document.getElementById('gf-live-graph')) return;
+    const style = document.createElement('style');
+    style.textContent = [
+      '#gf-live-graph{width:100%;max-width:520px;justify-self:center;min-width:0;color:#d6f9ff}',
+      '#gf-live-graph svg{width:100%;height:auto;display:block;overflow:visible}',
+      '#gf-live-graph .gf-graph-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;font:600 12px/1.4 Arial,sans-serif;letter-spacing:.04em}',
+      '#gf-live-graph button{border:1px solid #526985;border-radius:8px;background:#202d49;color:#e5faff;padding:7px 11px;font:600 12px Arial,sans-serif;cursor:pointer}',
+      '#gf-live-graph button:focus-visible{outline:2px solid #8ef5e2;outline-offset:3px}'
+    ].join('');
+    document.head.append(style);
+    const box = document.createElement('div');
+    box.id = 'gf-live-graph';
+    box.innerHTML = '<svg viewBox="0 0 360 285" role="img" aria-label="Animated mathematical surface">' +
+      '<defs><linearGradient id="gf-live-color" x2="1" y2="1"><stop stop-color="#91ffe6"/><stop offset=".5" stop-color="#52d7ed"/><stop offset="1" stop-color="#8d82ff"/></linearGradient>' +
+      '<radialGradient id="gf-live-glow"><stop stop-color="#50dbd2" stop-opacity=".25"/><stop offset="1" stop-color="#50dbd2" stop-opacity="0"/></radialGradient></defs>' +
+      '<ellipse cx="180" cy="145" rx="175" ry="135" fill="url(#gf-live-glow)"/>' +
+      '<g stroke="#83bfce" stroke-opacity=".25" fill="none"><path d="M22 204L175 260L335 190L177 137Z M175 260V45"/>' +
+      '<path d="M55 216L210 149M90 230L245 161M130 244L282 174M62 187L215 246M105 168L258 228M145 150L300 209"/></g>' +
+      '<g class="gf-live-mesh" fill="none" stroke="url(#gf-live-color)" stroke-width="1.25" stroke-linecap="round"></g>' +
+      '<g><rect x="14" y="14" width="87" height="29" rx="7" fill="#173944" stroke="#42727c"/>' +
+      '<circle cx="27" cy="28" r="3" fill="#6be8d2"/><text x="37" y="32" fill="#c6fff2" font-size="10" font-family="monospace">LIVE GRAPH</text></g>' +
+      '<g><rect x="246" y="229" width="95" height="31" rx="7" fill="#173944" stroke="#42727c"/>' +
+      '<text x="259" y="249" fill="#b9f9ed" font-size="13" font-family="Georgia">z = f(x, y)</text></g></svg>' +
+      '<div class="gf-graph-controls"><span>Mathematical surface</span><button type="button">Pause motion</button></div>';
+    artwork.replaceWith(box);
+    const mesh = box.querySelector('.gf-live-mesh');
+    const button = box.querySelector('button');
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = preference.matches, visible = true, frame = 0, time = 0, last = 0;
+    const paths = [];
+    for (let i = 0; i < 26; i++) {
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('opacity', String(.48 + (i % 13) * .04));
+      mesh.append(path);
+      paths.push(path);
+    }
+    function draw() {
+      paths.forEach((path, i) => {
+        const fixed = (i % 13) / 12 * 2 - 1, swap = i >= 13;
+        let d = '';
+        for (let j = 0; j <= 36; j++) {
+          const q = j / 18 - 1, u = swap ? q : fixed, v = swap ? fixed : q;
+          const z = Math.sin(u * 2.3 + time) * Math.cos(v * 1.8 - time * .6);
+          const x = 180 + 69 * (u - v), y = 155 + 23 * (u + v) - 39 * z;
+          d += (j ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+        }
+        path.setAttribute('d', d);
+      });
+    }
+    function tick(now) {
+      frame = 0;
+      if (paused || !visible || document.hidden) return;
+      if (!last || now - last >= 32) {
+        if (last) time += Math.min(now - last, 80) * .00065;
+        last = now;
+        draw();
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    function sync() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      last = 0;
+      button.textContent = paused ? 'Play motion' : 'Pause motion';
+      button.setAttribute('aria-pressed', String(paused));
+      if (!paused && visible && !document.hidden) frame = requestAnimationFrame(tick);
+    }
+    button.addEventListener('click', () => { paused = !paused; sync(); });
+    preference.addEventListener('change', e => { paused = e.matches; sync(); });
+    document.addEventListener('visibilitychange', sync);
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        visible = entries[0].isIntersecting;
+        sync();
+      });
+      observer.observe(box);
+    }
+    draw();
+    sync();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installLiveGraph);
+  else installLiveGraph();
+})();
