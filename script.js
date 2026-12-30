@@ -6332,3 +6332,61 @@ function enhanceGetFormulasHomepage(){
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installOrbitingDesign);
   else installOrbitingDesign();
 })();
+
+// Formula generator homepage trial. Remove this block to restore Orbiting formulas.
+;(() => {
+  function installFormulaGeneratorTrial() {
+    const art = document.getElementById('gf-orbiting-art');
+    const copy = document.querySelector('#home .gf-hero-copy');
+    if (!art || !copy || document.getElementById('gf-generator-trial')) return;
+    const style = document.createElement('style');
+    style.id = 'gf-generator-trial';
+    style.textContent = [
+      '#home.gf-rich-home .gf-hero-band{background:radial-gradient(ellipse at 76% 40%,#573264,transparent 48%),linear-gradient(125deg,#1b254a,#211832)}',
+      '#gf-formula-generator{position:relative;width:100%;max-width:440px;justify-self:center;box-sizing:border-box;padding:24px;border:1px solid #655074;border-radius:18px;background:linear-gradient(145deg,#30233f,#211e39);color:#f5edff;box-shadow:0 16px 45px #100c2538}',
+      '#gf-formula-generator:before{content:"";position:absolute;inset:-1px;border-radius:18px;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#ec94db30 50%,transparent 70%);background-size:250% 100%;animation:gfGeneratorGlow 8s ease-in-out infinite}',
+      '#gf-formula-generator label{display:block;font:600 14px Arial,sans-serif;color:#e1c8f4;margin:10px 0 7px}',
+      '#gf-formula-generator .gf-gen-kicker{font:700 11px Arial,sans-serif;letter-spacing:1.7px;color:#e6a9df;text-transform:uppercase}',
+      '#gf-formula-generator select{display:block;box-sizing:border-box;width:100%;border:1px solid #70547f;border-radius:9px;background:#28213e;color:#f5edff;padding:11px;font:16px Arial,sans-serif}',
+      '#gf-formula-generator .gf-gen-expression{font:700 clamp(22px,3vw,35px)/1.35 Georgia,serif;color:#f1b4e4;overflow-wrap:anywhere;margin:20px 0 6px}',
+      '#gf-formula-generator .gf-gen-rule{color:#d5c5e7;font:14px/1.5 Arial,sans-serif;margin:0 0 16px}',
+      '#gf-formula-generator button{border:0;border-radius:10px;padding:12px 17px;background:#e6a5df;color:#28132f;font:700 15px Arial,sans-serif;cursor:pointer}',
+      '#gf-formula-generator :focus-visible{outline:2px solid #e6a5df;outline-offset:3px}',
+      '#gf-formula-generator .gf-gen-updated{animation:gfGeneratorUpdate .35s ease-out}',
+      '@keyframes gfGeneratorGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}',
+      '@keyframes gfGeneratorUpdate{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}',
+      '@media(prefers-reduced-motion:reduce){#gf-formula-generator:before,#gf-formula-generator .gf-gen-updated{animation:none}}'
+    ].join('');
+    document.head.append(style);
+    const title = copy.querySelector('h1'), description = copy.querySelector('p'), kicker = copy.querySelector('.gf-kicker');
+    if (title) title.textContent = 'Generate a formula example.';
+    if (description) description.textContent = 'Choose a topic and generate a worked example for study and daily life.';
+    if (kicker) kicker.textContent = 'Interactive examples';
+    const panel = document.createElement('section');
+    panel.id = 'gf-formula-generator';
+    panel.setAttribute('aria-label','Formula example generator');
+    panel.innerHTML = '<div class="gf-gen-kicker">Formula generator</div><label for="gf-gen-topic">Formula topic</label><select id="gf-gen-topic"><option value="area">Rectangle area</option><option value="percent">Percentage</option><option value="speed">Speed</option><option value="interest">Simple interest</option></select><div class="gf-gen-expression" aria-live="polite"></div><p class="gf-gen-rule"></p><button type="button">Generate example</button>';
+    art.replaceWith(panel);
+    const topic = panel.querySelector('select'), expression = panel.querySelector('.gf-gen-expression'), rule = panel.querySelector('.gf-gen-rule');
+    let last = '';
+    function generate() {
+      let result, explanation;
+      const n = (min,max) => Math.floor(Math.random()*(max-min+1))+min;
+      do {
+        const a=n(3,18), b=n(2,12);
+        if (topic.value === 'area') { result='A = '+a+' × '+b+' = '+(a*b); explanation='Area = length × width'; }
+        else if (topic.value === 'percent') { const p=n(1,9)*5, amount=n(2,20)*10; result=p+'% of '+amount+' = '+(p*amount/100); explanation='Percentage × amount ÷ 100'; }
+        else if (topic.value === 'speed') { result='v = '+(a*b)+' ÷ '+b+' = '+a; explanation='Speed = distance ÷ time (using consistent units)'; }
+        else { const principal=a*100, rate=b, years=n(1,5); result='I = '+principal+' × '+rate+'% × '+years+' = '+(principal*rate*years/100); explanation='Simple interest = principal × annual rate × years'; }
+      } while (result === last);
+      last=result;
+      expression.textContent=result; rule.textContent=explanation;
+      expression.classList.remove('gf-gen-updated'); void expression.offsetWidth; expression.classList.add('gf-gen-updated');
+    }
+    topic.addEventListener('change',generate);
+    panel.querySelector('button').addEventListener('click',generate);
+    generate();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',installFormulaGeneratorTrial);
+  else installFormulaGeneratorTrial();
+})();
