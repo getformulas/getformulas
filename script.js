@@ -6390,3 +6390,62 @@ function enhanceGetFormulasHomepage(){
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',installFormulaGeneratorTrial);
   else installFormulaGeneratorTrial();
 })();
+
+// Equation constellation homepage design.
+;(() => {
+  function installConstellation() {
+    const previous = document.getElementById('gf-formula-generator') || document.getElementById('gf-orbiting-art');
+    const copy = document.querySelector('#home .gf-hero-copy');
+    if (!previous || !copy || document.getElementById('gf-constellation')) return;
+    const style = document.createElement('style');
+    style.id = 'gf-constellation-style';
+    style.textContent = [
+      '#home.gf-rich-home .gf-hero-band,html[data-theme="dark"] #home.gf-rich-home .gf-hero-band{background:radial-gradient(ellipse at 76% 42%,#294674 0%,transparent 48%),linear-gradient(125deg,#192844,#17233b);color:#eef5ff}',
+      '#home.gf-rich-home .gf-hero-band:before{background-image:linear-gradient(90deg,#8dbaff20 1px,transparent 1px),linear-gradient(#8dbaff20 1px,transparent 1px);opacity:.65}',
+      '#home.gf-rich-home .gf-hero-band h1{color:#eef5ff}',
+      '#home.gf-rich-home .gf-hero-band p{color:#c3d8fa}',
+      '#home.gf-rich-home .gf-hero-band .gf-kicker{color:#8dbaff}',
+      '#home.gf-rich-home .gf-hero-band .gf-home-form input,#home.gf-rich-home .gf-hero-band .gf-home-link{background:#22334f;color:#eef5ff;border-color:#40577e}',
+      '#home.gf-rich-home .gf-hero-band .gf-primary,#home.gf-rich-home .gf-hero-band .gf-home-form button{background:#8dbaff;color:#142744;border-color:#8dbaff}',
+      'body:has(#gf-constellation) > header{background:#192439;border-color:#354c6c;color:#eef5ff}',
+      'body:has(#gf-constellation) > header a{color:#eef5ff}',
+      'body:has(#gf-constellation) .gf-brand-mark{background:#8dbaff;color:#17233b}',
+      '#home.gf-rich-home{--gf-page:#192439;--gf-surface:#23324b;--gf-text:#eef5ff;--gf-muted:#bbceec;--gf-border:#3a5071;--gf-purple:#8dbaff;--gf-soft:#2c4265;background:#192439;color:#eef5ff}',
+      '#gf-constellation{width:100%;max-width:480px;justify-self:center;color:#a5c9ff}',
+      '#gf-constellation svg{display:block;width:100%;height:auto;overflow:visible}',
+      '#gf-constellation .gf-stars{transform-origin:160px 120px}',
+      '#gf-constellation.is-playing .gf-stars{animation:gfConstellationDrift 4s ease-in-out infinite alternate}',
+      '#gf-constellation.is-playing .gf-star-pulse{animation:gfConstellationPulse 3s ease-in-out infinite alternate}',
+      '#gf-constellation.is-playing .gf-star-pulse:nth-of-type(2n){animation-delay:-1.5s}',
+      '@keyframes gfConstellationDrift{from{transform:translateY(-3px)}to{transform:translateY(5px)}}',
+      '@keyframes gfConstellationPulse{from{opacity:.65}to{opacity:1}}',
+      '@media(prefers-reduced-motion:reduce){#gf-constellation .gf-stars,#gf-constellation .gf-star-pulse{animation:none!important}}',
+      '#gf-connection-links{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 20px}',
+      '#gf-connection-links button{background:#23324b;color:#e6f0ff;border:1px solid #40577e;border-radius:10px;padding:10px 15px;font:600 15px Arial,sans-serif;cursor:pointer}',
+      '#gf-connection-links button:hover{background:#30486c}',
+      '#gf-motion-control{border:0;border-radius:10px;background:#8dbaff;color:#142744;padding:12px 16px;font:700 15px Arial,sans-serif;cursor:pointer;margin-top:12px}',
+      '#gf-motion-control:focus-visible,#gf-connection-links button:focus-visible{outline:2px solid #8dbaff;outline-offset:3px}'
+    ].join('');
+    document.head.append(style);
+    const title=copy.querySelector('h1'), desc=copy.querySelector('p'), kicker=copy.querySelector('.gf-kicker');
+    if(title) title.textContent='Navigate a universe of equations.';
+    if(desc) desc.textContent='Explore connected subjects in a gently moving constellation.';
+    if(kicker) kicker.textContent='Connected knowledge';
+    const art=document.createElement('div'); art.id='gf-constellation';
+    art.innerHTML='<svg viewBox="0 0 320 240" role="img" aria-label="Connected physics and mathematics equations"><g class="gf-stars"><g stroke="#719be8" stroke-opacity=".75" fill="none"><path d="M35 64 L145 105 258 42 285 163 145 105 81 199 35 64 M81 199 L285 163 M145 105 L170 205 285 163"/></g><g fill="#304c79" stroke="#92baff"><circle class="gf-star-pulse" cx="35" cy="64" r="22"/><circle class="gf-star-pulse" cx="145" cy="105" r="36"/><circle class="gf-star-pulse" cx="258" cy="42" r="24"/><circle class="gf-star-pulse" cx="285" cy="163" r="22"/><circle class="gf-star-pulse" cx="81" cy="199" r="22"/><circle class="gf-star-pulse" cx="170" cy="205" r="21"/></g><g fill="#e3efff" font-family="Georgia,serif" text-anchor="middle" font-size="18"><text x="35" y="70">π</text><text x="145" y="111">E=mc²</text><text x="258" y="48">∑</text><text x="285" y="169">√x</text><text x="81" y="205">f(x)</text><text x="170" y="211">Δ</text></g></g></svg>';
+    previous.replaceWith(art);
+    const control=document.createElement('button'); control.id='gf-motion-control'; control.type='button';
+    const actions=copy.querySelector('.gf-actions');
+    (actions || copy).append(control);
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)'); let playing=!reduced.matches;
+    function sync(){art.classList.toggle('is-playing',playing);control.textContent=playing?'Pause motion':'Play motion';control.setAttribute('aria-pressed',String(playing));}
+    control.addEventListener('click',()=>{playing=!playing;sync();}); reduced.addEventListener('change',e=>{playing=!e.matches;sync();});sync();
+    const links=document.createElement('div');links.id='gf-connection-links';
+    ['Physics','Mathematics','Science'].forEach(name=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.addEventListener('click',()=>{document.getElementById('formulas')?.dispatchEvent(new CustomEvent('gf-library-select',{detail:{category:name==='Mathematics'?'Mathematics':'Science'}}));location.hash='formulas';});links.append(b);});
+    const block=document.createElement('div');block.className='gf-block';const heading=document.createElement('h2');heading.textContent='Explore connections';block.append(heading,links);
+    document.querySelector('#home .gf-home-sections')?.prepend(block);
+    const brand=document.querySelector('header .gf-brand-mark');if(brand)brand.textContent='✧';
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',installConstellation);
+  else installConstellation();
+})();
