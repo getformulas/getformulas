@@ -151,7 +151,37 @@ function render() {
         area.focus(); area.select(); status.textContent = "Text selected. Press Ctrl+C or use your device's Copy command.";
       }
     };
-    card.append(tag,title,hint,area,copy); cards.append(card);
+    card.append(tag,title,hint,area,copy);
+    const visual=getVisualExample(r.category,r.title);
+    const example=document.createElement("details"); example.className="prompt-example";
+    const summary=document.createElement("summary"); summary.textContent="View example";
+    const exampleText=document.createElement("textarea");
+    exampleText.readOnly=true;
+    exampleText.value=visual && visual[1] ? visual[1] : fillExample(r.prompt,r.category);
+    exampleText.setAttribute("aria-label",r.title+" filled example");
+    const exampleLabel=document.createElement("p"); exampleLabel.textContent="Example prompt with sample inputs";
+    example.append(summary,exampleLabel,exampleText);
+    if (visual) {
+      const figure=document.createElement("figure");
+      const img=document.createElement("img");
+      img.src="/prompt-images/"+visual[0]; img.alt="AI-generated visual inspiration for "+r.title;
+      img.loading="lazy"; img.decoding="async";
+      const caption=document.createElement("figcaption");
+      caption.textContent=visual[1] ? "AI-generated example for this prompt" : "Related AI-generated visual inspiration";
+      figure.append(img,caption); example.append(figure);
+    }
+    const copyExample=document.createElement("button"); copyExample.type="button"; copyExample.textContent="Copy example";
+    copyExample.onclick=async()=>{
+      const status=document.getElementById("status");
+      try {
+        if (!navigator.clipboard || !window.isSecureContext) throw Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(exampleText.value);
+        copyExample.textContent="Copied"; status.textContent="Example copied to clipboard.";
+      } catch {
+        exampleText.focus(); exampleText.select(); status.textContent="Text selected. Use your device's Copy command.";
+      }
+    };
+    example.append(copyExample); card.append(example); cards.append(card);
   });
 }
 search.addEventListener("input",()=>{limit=20;render();});
