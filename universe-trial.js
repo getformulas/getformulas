@@ -61,7 +61,14 @@
     reduced.addEventListener('change',e=>{playing=!e.matches;sync();});
     document.addEventListener('visibilitychange',sync);draw();sync();
     const brand=document.querySelector('header .brand');
-    if(brand){brand.replaceChildren();const mark=document.createElement('span');mark.className='gf-universe-mark';mark.textContent='∞';mark.setAttribute('aria-hidden','true');brand.append(mark,'GetFormulas');}
+    if(brand){
+      const logo=document.createElement('img');
+      logo.className='gf-universe-logo';
+      logo.src='getformulas-logo.png';
+      logo.alt='GetFormulas';
+      logo.width=660;logo.height=170;
+      brand.replaceChildren(logo);
+    }
     const nav=document.querySelector('header nav');
     const dialog=document.createElement('dialog');dialog.className='gf-universe-dialog';
     document.body.append(dialog);

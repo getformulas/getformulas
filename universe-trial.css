@@ -7,6 +7,7 @@ body.gf-universe-trial > header {
 body.gf-universe-trial > header .brand {font:800 24px/1.15 system-ui,sans-serif;letter-spacing:-1px;color:#f0f3ff!important;gap:11px;text-decoration:none}
 body.gf-universe-trial > header .brand-logo {display:none}
 body.gf-universe-trial .gf-universe-mark {display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:linear-gradient(140deg,#7663f2,#c174e4 65%,#66bfea);color:white;font:700 32px Georgia,serif}
+body.gf-universe-trial > header .gf-universe-logo {display:block;width:clamp(165px,20vw,260px);height:auto;max-width:100%;object-fit:contain}
 body.gf-universe-trial > header nav {display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 body.gf-universe-trial > header nav a {color:#c2d1ef!important;text-decoration:none;padding:9px 11px;border-radius:9px;font:600 15px system-ui,sans-serif}
 body.gf-universe-trial > header nav a:hover,body.gf-universe-trial > header nav a[aria-current=page] {background:#293653;color:white!important}
