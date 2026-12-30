@@ -89,9 +89,10 @@ const groups = {
   ]
 };
 Object.assign(groups, additionalGroups);
-const categories = ["All prompts", ...Object.keys(groups)];
+const categories = ["All prompts", ...Object.keys(groups), ...Object.keys(expandedGroups)];
 const levels = ["Beginner","Intermediate","Advanced"];
 const records = Object.entries(groups).flatMap(([category, entries]) => entries.map(([title, prompt], i) => ({category, title, prompt, level:levels[Math.min(2,Math.floor(i*3/entries.length))]})));
+Object.entries(expandedGroups).forEach(([category,entries]) => entries.forEach(entry => records.push({category,...entry})));
 records.sort((a,b)=>levels.indexOf(a.level)-levels.indexOf(b.level));
 const categoryRoot = document.getElementById("categories");
 const cards = document.getElementById("cards");
@@ -100,6 +101,8 @@ const level = document.getElementById("level"), more = document.getElementById("
 const requested = new URLSearchParams(location.search).get("category");
 let active = categories.includes(requested) ? requested : categories[0], limit = 20;
 function family(category) {
+  const expanded=expandedGroups[category]?.[0]?.family;
+  if (expanded) return ({image:"Images & design",video:"Video & audio",music:"Video & audio",audio:"Video & audio",code:"Coding & technology",sheet:"Formulas & learning",work:"Work & business",study:"Formulas & learning"})[expanded];
   if (/^Image generation|^AI photography|^AI art|^AI logos|^AI image|^AI product/.test(category)) return "Images & design";
   if (/^AI video|^AI animation|^AI 3D|^Audio|^AI music/.test(category)) return "Video & audio";
   if (/Coding|Web development|Backend|Programming|Research coding|Cybersecurity|automation/.test(category)) return "Coding & technology";
@@ -152,7 +155,7 @@ function render() {
       }
     };
     card.append(tag,title,hint,area,copy);
-    const visual=getVisualExample(r.category,r.title);
+    const visual=getVisualExample(r.category,r.title) || expansionVisual(r);
     const example=document.createElement("details"); example.className="prompt-example";
     const summary=document.createElement("summary"); summary.textContent="View example";
     const exampleText=document.createElement("textarea");
@@ -161,6 +164,12 @@ function render() {
     exampleText.setAttribute("aria-label",r.title+" filled example");
     const exampleLabel=document.createElement("p"); exampleLabel.textContent="Example prompt with sample inputs";
     example.append(summary,exampleLabel,exampleText);
+    if (r.family) {
+      const output=document.createElement("p");
+      output.className="sample-output";
+      output.textContent="Example direction · "+expansionDirection(r);
+      example.append(output);
+    }
     if (visual) {
       const figure=document.createElement("figure");
       const img=document.createElement("img");
