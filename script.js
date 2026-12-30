@@ -5850,6 +5850,16 @@ render();
         window.MathJax.typesetPromise([grid]).catch(() => {});
       }
     }
+    window.gfFormulaIndex = Object.fromEntries(Object.entries(groups).filter(([key])=>key !== "Mathematics"));
+    window.gfMathIndex = maths;
+    section.addEventListener("gf-library-select", e => {
+      const {category,sub} = e.detail || {};
+      if (!Object.prototype.hasOwnProperty.call(groups,category)) return;
+      active=category;
+      if (category === "Mathematics") level=Object.prototype.hasOwnProperty.call(maths,sub)?sub:Object.keys(maths)[0];
+      if (category === "Excel") excelCategory=groups.Excel.some(row=>row[4]===sub)?sub:"All functions";
+      search.value="";show();
+    });
     search.addEventListener("input", cards);
     show();
   }
@@ -5957,4 +5967,82 @@ function installGetFormulasNavigation() {
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){const a=triggers[active];close();a.focus();}});
   window.addEventListener('resize',position);window.addEventListener('scroll',position,{passive:true});
   window.addEventListener('hashchange',close);
+}
+
+// Compact homepage and separate page views.
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", installApprovedGetFormulasLayout);
+else installApprovedGetFormulasLayout();
+function installApprovedGetFormulasLayout() {
+  const main=document.querySelector('main'), hero=document.getElementById('home'), directorySection=document.getElementById('directory');
+  if(!main||!hero||!directorySection||document.getElementById('gf-home-search')) return;
+  const css=document.createElement('style');
+  css.textContent=`
+    main > [hidden]{display:none!important}
+    #home.gf-home{padding:clamp(28px,5vw,72px) max(20px,calc((100% - 1120px)/2));text-align:center;background:linear-gradient(125deg,#e2eaff,#eee4ff);color:#182440}
+    .gf-home .gf-kicker{font-size:12px;font-weight:700;letter-spacing:.14em;color:#6243b4}
+    .gf-home h1{font-size:clamp(34px,5vw,62px);line-height:1.08;margin:12px 0}
+    .gf-home p{font-size:clamp(15px,2vw,19px);margin:10px auto 20px;max-width:650px}
+    .gf-home .gf-home-form{display:flex;max-width:620px;margin:20px auto 14px;gap:8px}
+    .gf-home input{flex:1;min-width:0;border:1px solid #cbd3e6;border-radius:10px;background:#fff;color:#182440;padding:12px 14px;font:inherit}
+    .gf-home button,.gf-home .gf-home-link{cursor:pointer;font:inherit;border-radius:10px;padding:11px 16px;border:1px solid #c6c8e2;background:#fff;color:#302252;text-decoration:none}
+    .gf-home .gf-primary,.gf-home .gf-home-form button{background:#6545bf;border-color:#6545bf;color:#fff}
+    .gf-home .gf-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:16px 0 28px}
+    .gf-home .gf-home-content{border-top:1px solid #b9c2dd;padding-top:16px;text-align:left}
+    .gf-home h2{font-size:22px;margin:12px 0}
+    .gf-home .gf-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+    .gf-home .gf-cards button{text-align:left;min-height:54px;display:flex;align-items:center;gap:10px;box-shadow:0 3px 12px #29305b0d}
+    .gf-home .gf-cards button:hover,.gf-home .gf-home-link:hover{border-color:#6545bf;transform:translateY(-1px)}
+    .gf-home .gf-icon{color:#6545bf;font-weight:700;font-size:19px;min-width:25px;text-align:center}
+    #directory .gf-directory-search{display:block;width:min(100%,520px);margin:8px 0 20px;box-sizing:border-box}
+    #gf-search-results .gf-results-list{display:grid;gap:10px;max-width:820px}
+    #gf-search-results button{padding:12px;text-align:left;border:1px solid #aab5cc;border-radius:10px;background:transparent;color:inherit;cursor:pointer;font:inherit}
+    html[data-theme="dark"] #home.gf-home{background:linear-gradient(125deg,#17233c,#30204d);color:#e5eaff}
+    html[data-theme="dark"] .gf-home .gf-kicker,html[data-theme="dark"] .gf-home .gf-icon{color:#c8b8ff}
+    html[data-theme="dark"] .gf-home input,html[data-theme="dark"] .gf-home .gf-cards button,html[data-theme="dark"] .gf-home .gf-home-link{background:#1c263b;color:#e5eaff;border-color:#364159}
+    @media(max-width:520px){.gf-home .gf-home-form{flex-wrap:wrap}.gf-home .gf-home-form input{flex-basis:65%}.gf-home .gf-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.gf-home .gf-cards button{padding:9px;font-size:14px}}
+  `;
+  document.head.append(css);
+  const calcSearch=document.getElementById('search');
+  const searchLabel=document.createElement('label'); searchLabel.htmlFor='search'; searchLabel.textContent='Search calculators';
+  if(calcSearch){calcSearch.classList.add('gf-directory-search');directorySection.prepend(searchLabel,calcSearch);}
+  hero.classList.add('gf-home');
+  hero.innerHTML=`<div class="gf-kicker">GETFORMULAS</div><h1>Formulas &amp; Calculators</h1><p>Find useful formulas and calculators for study, work and everyday life.</p>
+    <form class="gf-home-form"><input id="gf-home-search" type="search" aria-label="Search formulas or calculators" placeholder="Search formulas or calculators"><button type="submit">Search</button></form>
+    <div class="gf-actions"><a class="gf-home-link gf-primary" href="#formulas">Explore Formulas</a><a class="gf-home-link" href="#directory">Explore Calculators</a></div>
+    <div class="gf-home-content"><h2>Popular Categories</h2><div class="gf-cards" id="gf-home-categories"></div><h2>Popular Calculators</h2><div class="gf-cards" id="gf-home-tools"></div></div>`;
+  const results=document.createElement('section');results.id='gf-search-results';results.hidden=true;main.append(results);
+  const routes=['home','formulas','directory','workspace','about','contact','gf-search-results'];
+  function route(){
+    let id=location.hash.slice(1)||'home';
+    if(!routes.includes(id)||!document.getElementById(id)) id='home';
+    if(id==='workspace'&&!document.getElementById('tool-title')?.textContent) id='directory';
+    routes.forEach(key=>{const el=document.getElementById(key);if(el&&el.hidden!==(key!==id))el.hidden=key!==id;});
+    document.querySelectorAll('header nav a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  }
+  function go(id){if(location.hash!=='#'+id)location.hash=id;route();window.scrollTo({top:0,behavior:'instant'});}
+  window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0,behavior:'instant'});});
+  function formulaSelect(category,sub){document.getElementById('formulas')?.dispatchEvent(new CustomEvent('gf-library-select',{detail:{category,sub}}));go('formulas');}
+  function calculatorSelect(name,category){if(typeof openTool==='function'){openTool(name,category);go('workspace');}}
+  function tile(root,label,icon,action){const b=document.createElement('button');b.type='button';const i=document.createElement('span');i.className='gf-icon';i.textContent=icon;i.setAttribute('aria-hidden','true');b.append(i,document.createTextNode(label));b.onclick=action;root.append(b);}
+  const cats=hero.querySelector('#gf-home-categories');
+  [['Mathematics','∑'],['Excel','▦'],['Financial','$'],['Education','✎'],['Science','⚗'],['Engineering','⚙']].forEach(([name,icon])=>tile(cats,name,icon,()=>formulaSelect(name)));
+  const toolRoot=hero.querySelector('#gf-home-tools');
+  ['BMI','Age','EMI','Percentage'].forEach(name=>{
+    const entry=Object.entries(directory).find(([,list])=>list.split('|').includes(name)&&Object.prototype.hasOwnProperty.call(tools,name)||list.split('|').includes(name)&&name==='Age');
+    if(entry)tile(toolRoot,name+' Calculator','▦',()=>calculatorSelect(name,entry[0]));
+  });
+  hero.querySelector('form').addEventListener('submit',e=>{
+    e.preventDefault();const q=hero.querySelector('#gf-home-search').value.trim().toLowerCase();if(!q)return;
+    results.replaceChildren();const h=document.createElement('h2');h.textContent='Search results';const p=document.createElement('p');p.textContent='Results for “'+q+'”';const list=document.createElement('div');list.className='gf-results-list';results.append(h,p,list);
+    const matches=(s)=>String(s).toLowerCase().includes(q);let count=0;
+    function result(label,action){count++;if(count>100)return;const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;list.append(b);}
+    for(const [category,rows] of Object.entries(window.gfFormulaIndex||{})){for(const row of rows){if(matches(row.join(' ')+' '+category))result('Formula · '+category+' · '+row[0],()=>formulaSelect(category,row[4]));}}
+    for(const [level,rows] of Object.entries(window.gfMathIndex||{})){for(const row of rows){if(matches(row.join(' ')+' '+level))result('Formula · Mathematics · '+level+' · '+row[0],()=>formulaSelect('Mathematics',level));}}
+    for(const [category,names] of Object.entries(directory)){for(const name of names.split('|')){if((Object.prototype.hasOwnProperty.call(tools,name)||['Age','Date','Day Counter','Day of the Week'].includes(name))&&matches(name+' '+category))result('Calculator · '+category+' · '+name,()=>calculatorSelect(name,category));}}
+    if(!count){const p=document.createElement('p');p.textContent='No matching formulas or calculators.';list.append(p);}else if(count>100){const p=document.createElement('p');p.textContent='Showing the first 100 of '+count+' results. Try a more specific search.';list.append(p);}go('gf-search-results');
+  });
+  document.getElementById('back')?.addEventListener('click',()=>go('directory'));
+  const workspace=document.getElementById('workspace');
+  if(workspace)new MutationObserver(()=>{if(!workspace.hidden&&location.hash!=='#workspace')go('workspace');}).observe(workspace,{attributes:true,attributeFilter:['hidden']});
+  route();
 }
