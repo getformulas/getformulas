@@ -1,0 +1,61 @@
+/* Reversible homepage trial. Remove the two universe-trial includes to revert. */
+body.gf-universe-trial > header {
+  background:#151e32!important; color:#f0f3ff; border-bottom:1px solid #344361;
+  display:flex; align-items:center; justify-content:space-between; gap:18px;
+  padding:16px clamp(20px,5vw,76px); flex-wrap:wrap;
+}
+body.gf-universe-trial > header .brand {font:800 24px/1.15 system-ui,sans-serif;letter-spacing:-1px;color:#f0f3ff!important;gap:11px;text-decoration:none}
+body.gf-universe-trial > header .brand-logo {display:none}
+body.gf-universe-trial .gf-universe-mark {display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:linear-gradient(140deg,#7663f2,#c174e4 65%,#66bfea);color:white;font:700 32px Georgia,serif}
+body.gf-universe-trial > header nav {display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+body.gf-universe-trial > header nav a {color:#c2d1ef!important;text-decoration:none;padding:9px 11px;border-radius:9px;font:600 15px system-ui,sans-serif}
+body.gf-universe-trial > header nav a:hover,body.gf-universe-trial > header nav a[aria-current=page] {background:#293653;color:white!important}
+body.gf-universe-trial #home.gf-rich-home {background:#101626!important;--gf-page:#101626;--gf-surface:#1b263e;--gf-text:#f0f2ff;--gf-muted:#b9c9e9;--gf-border:#354562;--gf-purple:#c4a8ff;--gf-soft:#30294e;color:#f0f2ff}
+body.gf-universe-trial #home.gf-rich-home .gf-hero-band {
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(30px,5vw,72px) clamp(20px,5vw,76px)!important;
+  background:radial-gradient(ellipse at 76% 50%,#35275e 0%,transparent 48%),linear-gradient(115deg,#1a2b4b,#17152f 85%)!important;
+  border-bottom:1px solid #354562;color:#f0f2ff;
+}
+body.gf-universe-trial #home .gf-hero-band::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(#95a8ef13 1px,transparent 1px),linear-gradient(90deg,#95a8ef13 1px,transparent 1px);
+  background-size:43px 43px;mask-image:linear-gradient(#000,transparent);
+}
+body.gf-universe-trial #home.gf-rich-home .gf-hero-inner {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(12px,3vw,42px);align-items:center;max-width:1200px;margin:auto}
+body.gf-universe-trial #home .gf-kicker {color:#bda6ff!important;letter-spacing:.14em}
+body.gf-universe-trial #home .gf-hero-copy h1 {font:800 clamp(36px,5.4vw,72px)/1.07 system-ui,sans-serif;letter-spacing:-.055em;color:#f0f2ff!important;margin:14px 0}
+body.gf-universe-trial .gf-universe-gradient {background:linear-gradient(100deg,#b799ff,#d49bea 55%,#69deed);background-clip:text;-webkit-text-fill-color:transparent}
+body.gf-universe-trial #home .gf-hero-copy p {color:#c2d0ed!important;font-size:clamp(16px,1.8vw,21px);max-width:620px}
+body.gf-universe-trial #home .gf-home-form {display:flex;gap:8px;align-items:center;background:#1c2842;border:1px solid #465675;border-radius:13px;padding:7px;max-width:650px}
+body.gf-universe-trial #home .gf-home-form input {flex:1;min-width:0;background:transparent!important;border:0!important;color:#edf1ff!important;padding:10px!important}
+body.gf-universe-trial #home .gf-home-form button {background:linear-gradient(110deg,#b49bff,#8caeff)!important;color:#101626!important;border:0!important;border-radius:10px;font-weight:750;padding:12px 18px}
+body.gf-universe-trial #home .gf-home-link {background:#202c45!important;border:1px solid #465675!important;color:#edf1ff!important;border-radius:10px}
+body.gf-universe-trial #home .gf-actions {display:flex;flex-wrap:wrap;gap:9px}
+body.gf-universe-trial #home .gf-universe-figure {position:relative;width:100%;max-width:470px;justify-self:center}
+body.gf-universe-trial .gf-universe-figure svg {width:100%;height:auto;display:block}
+body.gf-universe-trial .gf-universe-motion {display:block;margin:0 0 0 auto;background:#202c45;color:#c5d3f2;border:1px solid #465675;border-radius:24px;padding:8px 13px;font:500 13px system-ui,sans-serif;cursor:pointer}
+body.gf-universe-trial #home .gf-home-sections {padding:clamp(22px,4vw,48px) clamp(20px,5vw,76px);max-width:1200px}
+body.gf-universe-trial #home #gf-home-categories {grid-template-columns:repeat(3,minmax(0,1fr))}
+body.gf-universe-trial #home #gf-home-categories button {background:#1a253d!important;color:#f0f2ff!important;border-color:#354562!important;min-height:80px;transition:border-color .2s,transform .2s}
+body.gf-universe-trial #home #gf-home-categories button:hover {border-color:#a68af2!important;transform:translateY(-2px)}
+body.gf-universe-trial #home .gf-day,body.gf-universe-trial #home .gf-why article {background:#1a253d!important;color:#f0f2ff}
+body.gf-universe-trial #home .gf-icon {background:#30294e!important;color:#c4a8ff!important}
+body.gf-universe-trial #home .gf-card-text em {display:none}
+body.gf-universe-trial dialog.gf-universe-dialog {background:#18233a;color:#f0f2ff;border:1px solid #465675;border-radius:16px;padding:24px;width:min(92vw,540px)}
+body.gf-universe-trial dialog.gf-universe-dialog::backdrop {background:#0c102ab3}
+body.gf-universe-trial .gf-universe-dialog input,body.gf-universe-trial .gf-universe-dialog select,body.gf-universe-trial .gf-universe-dialog button {font:inherit;border:1px solid #465675;border-radius:8px;background:#24314c;color:#f0f2ff;padding:9px}
+body.gf-universe-trial .gf-universe-dialog button {cursor:pointer}
+body.gf-universe-trial .gf-universe-dialog label {display:grid;gap:5px;margin:12px 0}
+body.gf-universe-trial .gf-universe-dialog h2 {color:#f0f2ff;margin:0 0 10px}
+@media(max-width:760px) {
+ body.gf-universe-trial > header {padding:13px 20px;gap:9px}
+ body.gf-universe-trial > header nav {order:3;width:100%}
+ body.gf-universe-trial > header nav a {padding:7px 8px;font-size:13px}
+ body.gf-universe-trial #home.gf-rich-home .gf-hero-inner {grid-template-columns:1fr}
+ body.gf-universe-trial #home .gf-universe-figure {max-width:300px}
+ body.gf-universe-trial #home #gf-home-categories {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce) {
+ body.gf-universe-trial #home #gf-home-categories button {transition:none}
+}
