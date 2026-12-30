@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fuel Cost Calculator | GetFormulas</title><meta name="description" content="Estimate trip fuel consumption and cost using distance, mileage in km per litre and fuel price.">
+<link rel="canonical" href="https://www.getformulas.in/guides/fuel-cost-calculator.html">
+<meta property="og:title" content="Fuel Cost Calculator | GetFormulas"><meta property="og:description" content="Estimate trip fuel consumption and cost using distance, mileage in km per litre and fuel price.">
+<meta property="og:url" content="https://www.getformulas.in/guides/fuel-cost-calculator.html"><meta property="og:type" content="website">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/guides/guide.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.getformulas.in/"},{"@type":"ListItem","position":2,"name":"Tool guides","item":"https://www.getformulas.in/guides/"},{"@type":"ListItem","position":3,"name":"Fuel Cost Calculator","item":"https://www.getformulas.in/guides/fuel-cost-calculator.html"}]}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-6BLJ0CHESW"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6BLJ0CHESW');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4103170866879401" crossorigin="anonymous"></script></head>
+<body><header><a href="/"><img src="/getformulas-logo.png" alt="GetFormulas" width="660" height="170"></a>
+<nav aria-label="Main navigation"><a href="/">Home</a><a href="/guides/">Tool guides</a><a href="/#formulas">Formulas</a><a href="/#directory">Calculators</a><a href="/ai-prompts.html">AI Prompts</a></nav></header>
+<main><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Tool guides</a> / Fuel Cost Calculator</nav>
+<article><p class="eyebrow">Travel</p><h1>Fuel Cost Calculator</h1><p>Estimate trip fuel consumption and cost using distance, mileage in km per litre and fuel price.</p>
+<section class="box"><h2>Calculate</h2><form id="calc"><label for="f0">Distance (km)</label><input id="f0" type="number" step="any" min="0"  value="240" required><label for="f1">Mileage (km/L)</label><input id="f1" type="number" step="any" min="0.01"  value="15" required><label for="f2">Fuel price per litre</label><input id="f2" type="number" step="any" min="0"  value="100" required>
+<button type="submit">Calculate</button><button type="reset" class="secondary">Reset</button><output id="result" aria-live="polite"></output></form></section>
+<script>
+const form=document.getElementById("calc"),result=document.getElementById("result");
+form.addEventListener("submit",event=>{event.preventDefault();const [a,b,c,d]=Array.from(form.querySelectorAll("input"),el=>Number(el.value));
+if (false) {result.textContent="Enter a whole number for the payment or compounding count.";return;}
+const values=[a/b, a/b*c];const labels=["Fuel needed (L)","Fuel cost"];
+result.textContent=values.every(Number.isFinite)?values.map((v,i)=>labels[i]+": "+v.toLocaleString("en-IN",{maximumFractionDigits:2})).join(" · "):"Please check your inputs.";
+});form.addEventListener("reset",()=>{result.textContent="";});form.requestSubmit();
+</script><h2>Formula</h2><p>Fuel needed = distance ÷ mileage. Fuel cost = fuel needed × price per litre.</p><h2>Worked example</h2><p>A 240 km journey at 15 km/L needs 16 litres. At 100 per litre, fuel costs 1,600.</p>
+<h2>Notes and limitations</h2><p>Use the total distance for the trip. Traffic, terrain and driving style can change real fuel economy.</p></article>
+<section><h2>Related guides</h2><nav class="related"><a href="/guides/travel-time-calculator.html">Travel Time Calculator</a><a href="/guides/discount-calculator.html">Discount Calculator</a><a href="/guides/gst-calculator.html">GST Calculator</a><a href="/guides/simple-interest-calculator.html">Simple Interest Calculator</a></nav></section></main><footer><a href="/">GetFormulas</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/#contact">Contact</a></footer></body></html>

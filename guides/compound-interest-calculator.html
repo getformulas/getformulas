@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compound Interest Calculator | GetFormulas</title><meta name="description" content="Estimate compound interest with an annual rate, a term and a chosen compounding frequency.">
+<link rel="canonical" href="https://www.getformulas.in/guides/compound-interest-calculator.html">
+<meta property="og:title" content="Compound Interest Calculator | GetFormulas"><meta property="og:description" content="Estimate compound interest with an annual rate, a term and a chosen compounding frequency.">
+<meta property="og:url" content="https://www.getformulas.in/guides/compound-interest-calculator.html"><meta property="og:type" content="website">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/guides/guide.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.getformulas.in/"},{"@type":"ListItem","position":2,"name":"Tool guides","item":"https://www.getformulas.in/guides/"},{"@type":"ListItem","position":3,"name":"Compound Interest Calculator","item":"https://www.getformulas.in/guides/compound-interest-calculator.html"}]}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-6BLJ0CHESW"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6BLJ0CHESW');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4103170866879401" crossorigin="anonymous"></script></head>
+<body><header><a href="/"><img src="/getformulas-logo.png" alt="GetFormulas" width="660" height="170"></a>
+<nav aria-label="Main navigation"><a href="/">Home</a><a href="/guides/">Tool guides</a><a href="/#formulas">Formulas</a><a href="/#directory">Calculators</a><a href="/ai-prompts.html">AI Prompts</a></nav></header>
+<main><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Tool guides</a> / Compound Interest Calculator</nav>
+<article><p class="eyebrow">Finance</p><h1>Compound Interest Calculator</h1><p>Estimate compound interest with an annual rate, a term and a chosen compounding frequency.</p>
+<section class="box"><h2>Calculate</h2><form id="calc"><label for="f0">Principal</label><input id="f0" type="number" step="any" min="0"  value="10000" required><label for="f1">Annual rate (%)</label><input id="f1" type="number" step="any" min="0"  value="8" required><label for="f2">Years</label><input id="f2" type="number" step="any" min="0"  value="3" required><label for="f3">Compounds per year</label><input id="f3" type="number" step="any" min="1" max="365" value="12" required>
+<button type="submit">Calculate</button><button type="reset" class="secondary">Reset</button><output id="result" aria-live="polite"></output></form></section>
+<script>
+const form=document.getElementById("calc"),result=document.getElementById("result");
+form.addEventListener("submit",event=>{event.preventDefault();const [a,b,c,d]=Array.from(form.querySelectorAll("input"),el=>Number(el.value));
+if (!Number.isInteger(d)) {result.textContent="Enter a whole number for the payment or compounding count.";return;}
+const values=[a*Math.pow(1+b/100/d,d*c), a*Math.pow(1+b/100/d,d*c)-a];const labels=["Final balance","Interest earned"];
+result.textContent=values.every(Number.isFinite)?values.map((v,i)=>labels[i]+": "+v.toLocaleString("en-IN",{maximumFractionDigits:2})).join(" · "):"Please check your inputs.";
+});form.addEventListener("reset",()=>{result.textContent="";});form.requestSubmit();
+</script><h2>Formula</h2><p>A = P × (1 + r/n)^(n × t), where r is the annual rate as a decimal and n is compounds per year.</p><h2>Worked example</h2><p>At 10% compounded annually, 1,000 grows to 1,210 after 2 years. The interest is 210.</p>
+<h2>Notes and limitations</h2><p>Assumes a constant rate and no deposits, withdrawals, fees or taxes. Fractional years use the same exponent model.</p></article>
+<section><h2>Related guides</h2><nav class="related"><a href="/guides/simple-interest-calculator.html">Simple Interest Calculator</a><a href="/guides/loan-emi-calculator.html">Loan EMI Calculator</a><a href="/guides/discount-calculator.html">Discount Calculator</a><a href="/guides/gst-calculator.html">GST Calculator</a></nav></section></main><footer><a href="/">GetFormulas</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/#contact">Contact</a></footer></body></html>

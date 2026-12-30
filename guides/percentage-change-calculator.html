@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Percentage Change Calculator | GetFormulas</title><meta name="description" content="Calculate the percentage increase or decrease between an original value and a new value.">
+<link rel="canonical" href="https://www.getformulas.in/guides/percentage-change-calculator.html">
+<meta property="og:title" content="Percentage Change Calculator | GetFormulas"><meta property="og:description" content="Calculate the percentage increase or decrease between an original value and a new value.">
+<meta property="og:url" content="https://www.getformulas.in/guides/percentage-change-calculator.html"><meta property="og:type" content="website">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/guides/guide.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.getformulas.in/"},{"@type":"ListItem","position":2,"name":"Tool guides","item":"https://www.getformulas.in/guides/"},{"@type":"ListItem","position":3,"name":"Percentage Change Calculator","item":"https://www.getformulas.in/guides/percentage-change-calculator.html"}]}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-6BLJ0CHESW"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6BLJ0CHESW');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4103170866879401" crossorigin="anonymous"></script></head>
+<body><header><a href="/"><img src="/getformulas-logo.png" alt="GetFormulas" width="660" height="170"></a>
+<nav aria-label="Main navigation"><a href="/">Home</a><a href="/guides/">Tool guides</a><a href="/#formulas">Formulas</a><a href="/#directory">Calculators</a><a href="/ai-prompts.html">AI Prompts</a></nav></header>
+<main><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Tool guides</a> / Percentage Change Calculator</nav>
+<article><p class="eyebrow">Mathematics</p><h1>Percentage Change Calculator</h1><p>Calculate the percentage increase or decrease between an original value and a new value.</p>
+<section class="box"><h2>Calculate</h2><form id="calc"><label for="f0">Original value</label><input id="f0" type="number" step="any" min="0.000001"  value="80" required><label for="f1">New value</label><input id="f1" type="number" step="any" min="0"  value="100" required>
+<button type="submit">Calculate</button><button type="reset" class="secondary">Reset</button><output id="result" aria-live="polite"></output></form></section>
+<script>
+const form=document.getElementById("calc"),result=document.getElementById("result");
+form.addEventListener("submit",event=>{event.preventDefault();const [a,b,c,d]=Array.from(form.querySelectorAll("input"),el=>Number(el.value));
+if (false) {result.textContent="Enter a whole number for the payment or compounding count.";return;}
+const values=[(b-a)/a*100];const labels=["Change (%)"];
+result.textContent=values.every(Number.isFinite)?values.map((v,i)=>labels[i]+": "+v.toLocaleString("en-IN",{maximumFractionDigits:2})).join(" · "):"Please check your inputs.";
+});form.addEventListener("reset",()=>{result.textContent="";});form.requestSubmit();
+</script><h2>Formula</h2><p>Percentage change = (new value − original value) ÷ original value × 100.</p><h2>Worked example</h2><p>A change from 80 to 100 is (100 − 80) ÷ 80 × 100 = 25%. A negative result indicates a decrease.</p>
+<h2>Notes and limitations</h2><p>This version accepts positive starting values and nonnegative ending values. Percentage change is undefined when the original value is zero.</p></article>
+<section><h2>Related guides</h2><nav class="related"><a href="/guides/circle-area-calculator.html">Circle Area Calculator</a><a href="/guides/discount-calculator.html">Discount Calculator</a><a href="/guides/gst-calculator.html">GST Calculator</a><a href="/guides/simple-interest-calculator.html">Simple Interest Calculator</a></nav></section></main><footer><a href="/">GetFormulas</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/#contact">Contact</a></footer></body></html>
