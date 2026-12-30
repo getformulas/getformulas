@@ -6241,3 +6241,94 @@ function enhanceGetFormulasHomepage(){
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installLiveGraph);
   else installLiveGraph();
 })();
+
+// Orbiting formulas homepage
+;(() => {
+  function installOrbitingDesign() {
+    const home = document.getElementById('home');
+    const hero = home?.querySelector('.gf-hero-inner');
+    const previous = hero?.querySelector('#gf-live-graph, .gf-orbital-art, .gf-illustration');
+    if (!hero || !previous || document.getElementById('gf-orbiting-design-style')) return;
+    const style = document.createElement('style');
+    style.id = 'gf-orbiting-design-style';
+    style.textContent = [
+      'body:has(#home.gf-rich-home) > header{background:#191831;color:#f2eeff;border-color:#41375d}',
+      'body:has(#home.gf-rich-home) > header a{color:#f2eeff}',
+      '.gf-brand-mark{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#bda3ff;color:#21163e;font:700 32px/1 Arial,sans-serif}',
+      'body:has(#home.gf-rich-home) > header .brand{display:flex;align-items:center;gap:10px;font:750 24px/1.2 Arial,sans-serif;letter-spacing:-1px}',
+      '#home.gf-rich-home{--gf-page:#191831;--gf-surface:#26213f;--gf-text:#f2eeff;--gf-muted:#c5bce1;--gf-border:#493d64;--gf-purple:#c5adff;--gf-soft:#342750;background:#191831;color:#f2eeff}',
+      '#home.gf-rich-home .gf-hero-band,html[data-theme="dark"] #home.gf-rich-home .gf-hero-band{position:relative;overflow:hidden;color:#f2eeff;background:radial-gradient(ellipse at 74% 40%,#493078 0%,transparent 46%),linear-gradient(120deg,#1b254a,#1a1736);padding:clamp(30px,5vw,72px) clamp(18px,5vw,76px)}',
+      '#home.gf-rich-home .gf-hero-band:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg,#a18bd51a 1px,transparent 1px),linear-gradient(#a18bd51a 1px,transparent 1px);background-size:48px 48px;opacity:.48}',
+      '#home.gf-rich-home .gf-hero-inner{position:relative;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(16px,3vw,44px)}',
+      '#home.gf-rich-home .gf-hero-band .gf-kicker{color:#c5adff}',
+      '#home.gf-rich-home .gf-hero-band h1{color:#f2eeff;font-size:clamp(36px,5.4vw,72px);line-height:1.04;letter-spacing:-.055em}',
+      '#home.gf-rich-home .gf-hero-band p{color:#d0c5ed}',
+      '#home.gf-rich-home .gf-hero-band .gf-home-form input,#home.gf-rich-home .gf-hero-band .gf-home-link{background:#28223f;color:#f2eeff;border-color:#51436b}',
+      '#home.gf-rich-home .gf-hero-band input::placeholder{color:#c8bce3}',
+      '#home.gf-rich-home .gf-hero-band .gf-primary,#home.gf-rich-home .gf-hero-band .gf-home-form button{background:#bda3ff;color:#20133b;border-color:#bda3ff}',
+      '#home.gf-rich-home .gf-home-sections{padding:clamp(24px,3vw,42px) clamp(18px,5vw,76px)}',
+      '#home.gf-rich-home #gf-home-categories button,#home.gf-rich-home #gf-home-tools button{background:#26213f;color:#f2eeff;border-color:#493d64}',
+      '#gf-orbiting-art{width:100%;max-width:540px;justify-self:center;min-width:0;color:#e6d6ff}',
+      '#gf-orbiting-art svg{display:block;width:100%;height:auto;overflow:visible}',
+      '#gf-orbiting-art .gf-ring{transform-origin:210px 155px;animation:gfOrbitSpin 24s linear infinite}',
+      '#gf-orbiting-art .gf-ring-two{transform-origin:210px 155px;animation:gfOrbitSpin 32s linear infinite reverse}',
+      '#gf-orbiting-art .gf-float{animation:gfOrbitFloat 5s ease-in-out infinite}',
+      '#gf-orbiting-art .gf-float-two{animation:gfOrbitFloat 6s ease-in-out -2s infinite}',
+      '#gf-orbiting-art.is-paused *{animation-play-state:paused!important}',
+      '#gf-orbiting-art button{display:block;margin:0 auto;border:1px solid #51436b;border-radius:8px;background:#28223f;color:#e6d6ff;padding:7px 12px;font:600 12px Arial,sans-serif;cursor:pointer}',
+      '@keyframes gfOrbitSpin{to{transform:rotate(360deg)}}',
+      '@keyframes gfOrbitFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}',
+      '@media(max-width:720px){#home.gf-rich-home .gf-hero-inner{grid-template-columns:1fr}#gf-orbiting-art{max-width:340px}}'
+    ].join('');
+    document.head.append(style);
+    const copy = hero.querySelector('.gf-hero-copy');
+    if (copy) {
+      const kicker = copy.querySelector('.gf-kicker');
+      const title = copy.querySelector('h1');
+      const description = copy.querySelector('p');
+      if (kicker) kicker.textContent = 'GetFormulas';
+      if (title) title.textContent = 'Explore the formula universe.';
+      if (description) description.textContent = 'Discover equations, examples and calculators for study and daily life.';
+    }
+    const brand = document.querySelector('header .brand');
+    if (brand) {
+      const mark = document.createElement('span');
+      mark.className = 'gf-brand-mark';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.textContent = '∞';
+      brand.replaceChildren(mark, document.createTextNode('GetFormulas'));
+      brand.setAttribute('aria-label', 'GetFormulas');
+    }
+    const oldPause = previous.querySelector('button');
+    if (oldPause?.textContent === 'Pause motion') oldPause.click();
+    const art = document.createElement('div');
+    art.id = 'gf-orbiting-art';
+    art.innerHTML = '<svg viewBox="0 0 420 310" role="img" aria-label="Infinity ribbon with orbiting mathematical symbols">' +
+      '<defs><linearGradient id="gf-orbit-ribbon" x2="1" y2=".5"><stop stop-color="#48d8ff"/><stop offset=".48" stop-color="#9876ff"/><stop offset="1" stop-color="#f383d9"/></linearGradient>' +
+      '<radialGradient id="gf-orbit-halo"><stop stop-color="#8a5dff" stop-opacity=".36"/><stop offset="1" stop-color="#8a5dff" stop-opacity="0"/></radialGradient>' +
+      '<path id="gf-orbit-loop" d="M37 158 C65 48 138 53 209 155 C284 260 353 251 383 153 C352 47 281 56 209 155 C139 254 67 254 37 158Z"/></defs>' +
+      '<ellipse cx="210" cy="155" rx="200" ry="145" fill="url(#gf-orbit-halo)"/>' +
+      '<g class="gf-ring"><g transform="rotate(23 210 155)" fill="none" stroke="#b697ff" stroke-opacity=".75"><ellipse cx="210" cy="155" rx="175" ry="80" stroke-width="1.5"/>' +
+      '<circle cx="35" cy="155" r="4" fill="#e3a3ff" stroke="none"/><circle cx="385" cy="155" r="5" fill="#87c5ff" stroke="none"/></g></g>' +
+      '<g class="gf-ring-two" fill="none" stroke="#81a2ff" stroke-opacity=".65"><circle cx="210" cy="155" r="116" stroke-dasharray="4 7"/><circle cx="210" cy="39" r="4" fill="#9cd8ff"/></g>' +
+      '<use href="#gf-orbit-loop" fill="none" stroke="#21183c" stroke-width="33" stroke-linejoin="round"/>' +
+      '<use href="#gf-orbit-loop" fill="none" stroke="url(#gf-orbit-ribbon)" stroke-width="25" stroke-linejoin="round"/>' +
+      '<g class="gf-float" fill="#d7baff" font-family="Georgia,serif" font-size="28"><text x="49" y="46">∑</text><text x="351" y="260">π</text></g>' +
+      '<g class="gf-float-two" fill="#c4e5ff" font-family="Georgia,serif" font-size="24"><text x="310" y="41">ƒ(x)</text><text x="71" y="270">√x</text></g></svg>' +
+      '<button type="button">Pause motion</button>';
+    previous.replaceWith(art);
+    const button = art.querySelector('button');
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = preference.matches;
+    function sync() {
+      art.classList.toggle('is-paused', paused);
+      button.textContent = paused ? 'Play motion' : 'Pause motion';
+      button.setAttribute('aria-pressed', String(paused));
+    }
+    button.addEventListener('click', () => { paused = !paused; sync(); });
+    preference.addEventListener('change', e => { paused = e.matches; sync(); });
+    sync();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installOrbitingDesign);
+  else installOrbitingDesign();
+})();
