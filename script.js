@@ -5856,3 +5856,105 @@ render();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
   else mount();
 })();
+
+
+// Separate formula and calculator navigation panels.
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", installGetFormulasNavigation);
+else installGetFormulasNavigation();
+function installGetFormulasNavigation() {
+  const nav = document.querySelector('header nav');
+  if (!nav || document.getElementById('gf-navigation-panel')) return;
+  const triggers = {};
+  for (const id of ['formulas','directory']) {
+    const a = nav.querySelector('a[href="#' + id + '"]');
+    if (a) triggers[id] = a;
+  }
+  if (!Object.keys(triggers).length) return;
+  const css = document.createElement('style');
+  css.textContent = `
+    #gf-navigation-panel{position:fixed;z-index:10000;left:50%;transform:translateX(-50%);width:min(1180px,calc(100vw - 24px));overflow:auto;background:#fff;color:#182440;border:1px solid #d8deeb;border-radius:14px;box-shadow:0 14px 42px #18244030;padding:22px;box-sizing:border-box;text-align:left}
+    #gf-navigation-panel[hidden]{display:none!important}
+    #gf-navigation-panel .gf-menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px}
+    #gf-navigation-panel h3{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#626b80;margin:0 0 8px}
+    #gf-navigation-panel a,#gf-navigation-panel button{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;text-align:left;background:transparent;color:inherit;border:0;border-radius:7px;padding:8px;font:inherit;font-size:14px;line-height:1.35;text-decoration:none;cursor:pointer}
+    #gf-navigation-panel a:hover,#gf-navigation-panel button:hover,#gf-navigation-panel a:focus-visible,#gf-navigation-panel button:focus-visible{background:#eee8ff;color:#4930a3}
+    #gf-navigation-panel .gf-menu-icon{font-weight:bold;color:#6947c4;background:#eee8ff;border-radius:5px;min-width:23px;height:23px;display:inline-grid;place-items:center}
+    #gf-navigation-panel .gf-menu-all{font-weight:bold;border-bottom:1px solid #d8deeb;border-radius:0;margin-bottom:16px}
+    header nav a[aria-controls="gf-navigation-panel"]::after{content:' ▾';font-size:.8em}
+    header nav a[aria-controls="gf-navigation-panel"][aria-expanded="true"]::after{content:' ▴'}
+    html[data-theme="dark"] #gf-navigation-panel{background:#1c263b;color:#e5eaff;border-color:#364159}
+    html[data-theme="dark"] #gf-navigation-panel h3{color:#b8c4dd}
+    html[data-theme="dark"] #gf-navigation-panel a:hover,html[data-theme="dark"] #gf-navigation-panel button:hover{background:#303c55;color:white}
+    @media(max-width:600px){#gf-navigation-panel{padding:12px}#gf-navigation-panel .gf-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#gf-navigation-panel a,#gf-navigation-panel button{font-size:13px;padding:6px;overflow-wrap:anywhere}}
+  `;
+  document.head.append(css);
+  const panel = document.createElement('div');
+  panel.id = 'gf-navigation-panel'; panel.hidden = true;
+  panel.setAttribute('aria-label','Browse navigation'); document.body.append(panel);
+  let active = null;
+  function close() {
+    if (active) triggers[active].setAttribute('aria-expanded','false');
+    active = null; panel.hidden = true;
+  }
+  function position() {
+    if (!active) return;
+    const top = Math.max(0,Math.min(window.innerHeight - 80,document.querySelector('header').getBoundingClientRect().bottom)) + 4;
+    panel.style.top = top + 'px'; panel.style.maxHeight = Math.max(72,window.innerHeight-top-8) + 'px';
+  }
+  function navigate(id) {
+    close();
+    if (location.hash !== '#' + id) location.hash = id;
+    else document.getElementById(id)?.scrollIntoView();
+  }
+  function add(parent,label,icon,action) {
+    const b = document.createElement('button'); b.type = 'button';
+    const mark = document.createElement('span'); mark.className='gf-menu-icon'; mark.textContent=icon; mark.setAttribute('aria-hidden','true');
+    b.append(mark,document.createTextNode(label)); b.addEventListener('click',action); parent.append(b);
+  }
+  function formulaSelect(category,sub) {
+    navigate('formulas');
+    const side = document.querySelector('#formulas .fl-side');
+    if (!side) return;
+    const find = (root,name) => Array.from(root.querySelectorAll('button')).find(b=>b.textContent.trim()===name);
+    const main = find(side,category); if (!main) return;
+    main.click();
+    if (sub) { const child = find(side,sub); if (child) child.click(); }
+  }
+  function show(id) {
+    if (active === id) {close();return;}
+    close(); active=id; triggers[id].setAttribute('aria-expanded','true');
+    panel.replaceChildren();
+    const all = document.createElement('a'); all.className='gf-menu-all'; all.href='#'+id;
+    all.textContent=id==='formulas'?'Browse all formulas':'Browse all calculators';
+    all.onclick=e=>{e.preventDefault();navigate(id);}; panel.append(all);
+    const grid=document.createElement('div'); grid.className='gf-menu-grid';
+    function group(title) { const g=document.createElement('div');const h=document.createElement('h3');h.textContent=title;g.append(h);grid.append(g);return g; }
+    if (id==='formulas') {
+      const categories=['Excel','Mathematics','Education','Financial','Internet & Networking','Business','Science','Engineering','Google Sheets','Developer Utilities','Daily Use'];
+      const excel=['Math & Trigonometry','Statistical','Logical & Information','Lookup & Reference','Dynamic Arrays','Text','Date & Time','Financial','Database & Subtotals','Engineering & Conversion'];
+      const levels=Array.from({length:10},(_,i)=>'Class '+(i+1)).concat(['Intermediate','Higher Mathematics']);
+      for (const category of categories) {
+        const g=group(category);
+        const items=category==='Excel'?excel:category==='Mathematics'?levels:[];
+        add(g,'All '+category,'ƒ',()=>formulaSelect(category));
+        items.forEach(sub=>add(g,sub,category==='Excel'?'∑':'•',()=>formulaSelect(category,sub)));
+      }
+    } else if (typeof directory !== 'undefined' && typeof tools !== 'undefined') {
+      for (const [category,list] of Object.entries(directory)) {
+        const names=list.split('|').filter(n=>Object.prototype.hasOwnProperty.call(tools,n)||['Age','Date','Day Counter','Day of the Week'].includes(n));
+        if (!names.length) continue;
+        const g=group(category);
+        names.forEach(name=>add(g,name,'▦',()=>{close();openTool(name,category);}));
+      }
+    }
+    panel.append(grid);panel.hidden=false;position();panel.scrollTop=0;
+  }
+  for (const [id,a] of Object.entries(triggers)) {
+    a.setAttribute('aria-controls',panel.id);a.setAttribute('aria-expanded','false');
+    a.addEventListener('click',e=>{e.preventDefault();show(id);});
+  }
+  document.addEventListener('click',e=>{if(active&&!panel.contains(e.target)&&!Object.values(triggers).some(a=>a.contains(e.target)))close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){const a=triggers[active];close();a.focus();}});
+  window.addEventListener('resize',position);window.addEventListener('scroll',position,{passive:true});
+  window.addEventListener('hashchange',close);
+}
