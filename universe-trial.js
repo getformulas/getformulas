@@ -86,6 +86,7 @@
         const output=document.createElement('p');output.setAttribute('aria-live','polite');content.append(output);
         const update=()=>{output.textContent=examples[Number(select.value)].join(' · ');};select.onchange=update;update();
         const b=document.createElement('button');b.textContent='Save formula';b.onclick=()=>{const i=Number(select.value);if(!saved.includes(i)){saved.push(i);save();}b.textContent='Saved';};select.onchange=()=>{update();b.textContent='Save formula';};content.append(b);
+        const view=document.createElement('button');view.textContent='View saved formulas';view.onclick=()=>panel('saved');content.append(view);
       }else{
         if(!saved.length)content.textContent='No saved formulas yet. Open Formula Lab to save an example.';
         saved.filter(i=>examples[i]).forEach(i=>{const row=document.createElement('p');row.textContent=examples[i].join(' · ')+' ';const b=document.createElement('button');b.textContent='Remove';b.onclick=()=>{saved=saved.filter(n=>n!==i);save();panel('saved');};row.append(b);content.append(row);});
@@ -93,7 +94,7 @@
       const close=document.createElement('button');close.textContent='Close';close.onclick=()=>dialog.close();dialog.append(close);if(!dialog.open)dialog.showModal();
     }
     if(nav){const before=Array.from(nav.querySelectorAll('a')).find(a=>a.textContent.trim()==='About');
-      [['Formula Lab','lab'],['Saved','saved']].forEach(([name,mode])=>{const a=document.createElement('a');a.href='#'+mode;a.textContent=name;a.onclick=e=>{e.preventDefault();panel(mode);};nav.insertBefore(a,before?.parentNode===nav?before:null);});}
+      [['Formula Lab','lab']].forEach(([name,mode])=>{const a=document.createElement('a');a.href='#'+mode;a.textContent=name;a.onclick=e=>{e.preventDefault();panel(mode);};nav.insertBefore(a,before?.parentNode===nav?before:null);});}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installUniverseTrial);
   else installUniverseTrial();
