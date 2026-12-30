@@ -6112,3 +6112,42 @@ function enhanceGetFormulasHomepage(){
   const days=[['Percentage','Find a part as a percentage of a whole.','Percentage = (Part ÷ Total) × 100','Example: (45 ÷ 60) × 100 = 75%','Mathematics'],['Rectangle Area','Find the area of a rectangle.','Area = Length × Width','Example: 8 × 5 = 40 square units','Mathematics'],['Simple Interest','Estimate interest on a principal amount.','Interest = Principal × Rate × Time ÷ 100','Example: 1,000 × 5 × 2 ÷ 100 = 100','Financial'],['Speed','Calculate average speed over a distance.','Speed = Distance ÷ Time','Example: 120 km ÷ 2 h = 60 km/h','Science'],['Electricity Cost','Estimate the cost of electricity used.','Cost = kWh × Price per kWh','Example: 10 kWh × 0.20 = 2.00','Daily Use'],['Shopping Discount','Find the amount saved on a purchase.','Discount = Price × Discount % ÷ 100','Example: 500 × 20 ÷ 100 = 100','Daily Use'],['Travel Time','Estimate travel time at a constant speed.','Time = Distance ÷ Speed','Example: 150 km ÷ 50 km/h = 3 h','Daily Use']];
   const day=days[Math.floor(Date.now()/86400000)%days.length];const box=sections.querySelector('.gf-day');box.querySelector('.gf-day-title').textContent=day[0];box.querySelector('.gf-day-use').textContent=day[1];box.querySelector('.gf-day-formula').textContent=day[2];box.querySelector('.gf-day-example').textContent=day[3];box.querySelector('.gf-day-more').onclick=()=>{document.getElementById('formulas')?.dispatchEvent(new CustomEvent('gf-library-select',{detail:{category:day[4]}}));location.hash='formulas';};
 }
+
+
+// Neon Orbital homepage design
+;(() => {
+  function installOrbitalHome() {
+    const home = document.getElementById('home');
+    const hero = home?.querySelector('.gf-hero-band');
+    const oldArt = home?.querySelector('.gf-illustration');
+    if (!hero || !oldArt || document.getElementById('gf-orbital-style')) return;
+    const style = document.createElement('style');
+    style.id = 'gf-orbital-style';
+    style.textContent = [
+      '#home.gf-rich-home .gf-hero-band,html[data-theme="dark"] #home.gf-rich-home .gf-hero-band{color:#f1f3ff;background:radial-gradient(ellipse at 78% 35%,#49276b 0%,transparent 46%),radial-gradient(ellipse at 12% 90%,#15365a 0%,transparent 40%),linear-gradient(125deg,#101d36,#1b1837);padding:clamp(32px,5vw,76px) clamp(18px,5vw,76px)}',
+      '#home.gf-rich-home .gf-hero-inner{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(16px,3vw,42px)}',
+      '#home.gf-rich-home .gf-hero-band .gf-kicker{color:#bdb1ff}',
+      '#home.gf-rich-home .gf-hero-band h1{color:#f1f3ff;font-size:clamp(38px,5.5vw,72px);line-height:1.04;letter-spacing:-.055em}',
+      '#home.gf-rich-home .gf-hero-band p{color:#c7d1ed}',
+      '#home.gf-rich-home .gf-hero-band .gf-home-form input{background:#202d49;border-color:#526185;color:#f1f3ff}',
+      '#home.gf-rich-home .gf-hero-band input::placeholder{color:#bac6e0}',
+      '#home.gf-rich-home .gf-hero-band .gf-home-link{background:#202d49;color:#f1f3ff;border-color:#526185}',
+      '#home.gf-rich-home .gf-hero-band .gf-primary,#home.gf-rich-home .gf-hero-band .gf-home-form button{background:linear-gradient(120deg,#6545bf,#873cb4);border-color:#ad91f5;color:white}',
+      '#home.gf-rich-home .gf-orbital-art{display:block;width:100%;max-width:520px;justify-self:center;height:auto;filter:drop-shadow(0 12px 24px #080d244d)}',
+      '#home.gf-rich-home .gf-home-sections{padding:clamp(24px,4vw,48px) clamp(18px,5vw,76px)}',
+      '#home.gf-rich-home .gf-block{margin-bottom:36px}',
+      '#home.gf-rich-home #gf-home-categories button:hover,#home.gf-rich-home #gf-home-tools button:hover{border-color:#8b70e5;box-shadow:0 8px 22px #6545bf26}',
+      '#home.gf-rich-home .gf-day{border-left:4px solid #8c65e8;border-radius:14px}',
+      '@media(max-width:720px){#home.gf-rich-home .gf-hero-inner{grid-template-columns:1fr}#home.gf-rich-home .gf-orbital-art{max-width:340px}}'
+    ].join('');
+    document.head.append(style);
+    const art = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    art.setAttribute('class','gf-orbital-art');
+    art.setAttribute('viewBox','0 0 420 310');
+    art.setAttribute('aria-hidden','true');
+    art.innerHTML = '<defs><radialGradient id="gfo-glow"><stop stop-color="#7359ff" stop-opacity=".65"/><stop offset="1" stop-color="#6a3bff" stop-opacity="0"/></radialGradient><linearGradient id="gfo-ribbon"><stop stop-color="#54edff"/><stop offset=".25" stop-color="#207aff"/><stop offset=".5" stop-color="#a842ff"/><stop offset=".78" stop-color="#ff69d3"/><stop offset="1" stop-color="#ffb95a"/></linearGradient><filter id="gfo-blur"><feGaussianBlur stdDeviation="8"/></filter><path id="gfo-loop" d="M37 158 C65 48 138 53 209 155 C284 260 353 251 383 153 C352 47 281 56 209 155 C139 254 67 254 37 158Z"/></defs><ellipse cx="215" cy="155" rx="205" ry="148" fill="url(#gfo-glow)"/><g fill="none" stroke="#8d9dff" stroke-opacity=".35"><ellipse cx="212" cy="157" rx="194" ry="103" transform="rotate(-20 212 157)"/><ellipse cx="212" cy="157" rx="187" ry="76" transform="rotate(24 212 157)"/><circle cx="212" cy="157" r="126" stroke-dasharray="3 7"/></g><use href="#gfo-loop" fill="none" stroke="url(#gfo-ribbon)" stroke-width="38" filter="url(#gfo-blur)"/><use href="#gfo-loop" fill="none" stroke="#10132c" stroke-width="35"/><use href="#gfo-loop" fill="none" stroke="url(#gfo-ribbon)" stroke-width="26"/><use href="#gfo-loop" fill="none" stroke="#e9dcff" stroke-opacity=".65" stroke-width="3"/><g fill="#c8d3ff" font-family="Georgia" font-size="23"><text x="74" y="40">∑</text><text x="318" y="42">π</text><text x="165" y="285">ƒ(x)</text><text x="348" y="272">√</text></g><g fill="#67eaff"><circle cx="25" cy="106" r="3"/><circle cx="391" cy="88" r="4"/><circle cx="97" cy="269" r="3"/></g>';
+    oldArt.replaceWith(art);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',installOrbitalHome);
+  else installOrbitalHome();
+})();
