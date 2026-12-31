@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Prompt Gallery & Library | GetFormulas</title>
-<meta name="description" content="Explore original AI artwork with copyable image prompts and search 10,000 prompts for coding, Excel, music, video and more.">
+<meta name="description" content="Browse 100 new AI image examples across 14 categories, open their prompts and search 10,000 text prompts for coding, Excel, music and more.">
 <link rel="canonical" href="https://www.getformulas.in/ai-prompts.html">
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="stylesheet" href="/ai-prompts.css?v=gallery1">
+<link rel="stylesheet" href="/ai-prompts.css?v=gallery100">
 <script src="/privacy-controls.js?v=44e9838" defer data-getformulas-privacy></script>
-<script src="/prompt-library.js?v=gallery1" defer></script>
+<script src="/prompt-library.js?v=gallery100" defer></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4103170866879401" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -19,13 +19,13 @@
 <section class="hero">
 <div class="eyebrow"><span class="spark">✦</span> GETFORMULAS CREATIVE LIBRARY</div>
 <h1>Explore the <span>AI prompt gallery.</span></h1>
-<p>Discover original artwork and the prompts behind it. Browse creative ideas or search the complete library for coding, spreadsheets, music and more.</p>
+<p>Browse 100 new original image examples across 14 categories. Open any image to see and copy its prompt. Explore the complete text library for more ideas.</p>
 <form id="search-form" role="search"><label class="sr" for="search">Search prompts</label><input id="search" type="search" placeholder="Search portraits, Excel, Python, music…"><button type="submit">Search</button></form>
 <div class="quick" aria-label="Popular searches"><span>Try</span><button data-query="portrait">Portraits</button><button data-query="Excel">Excel</button><button data-query="Python">Python</button><button data-query="music">Music</button></div>
 </section>
 <p id="status" role="status" aria-live="polite"></p>
 <section id="featured" class="section">
-<div class="section-head"><div><div class="eyebrow">CURATED ARTWORK</div><h2>Discover the image collection</h2><p>Open an image to see its full prompt.</p></div>
+<div class="section-head"><div><div class="eyebrow">CURATED ARTWORK</div><h2>Discover the image collection</h2><p>100 new examples across 14 categories. Select an image to view its prompt.</p></div>
 <div class="arrows"><button id="prev" aria-label="Scroll collection left">←</button><button id="next" aria-label="Scroll collection right">→</button></div></div>
 <div id="rail" class="rail" tabindex="0" aria-label="Featured image prompts"></div>
 </section>
@@ -40,7 +40,7 @@
 <section id="results" class="section">
 <div class="section-head"><div><div class="eyebrow">PROMPT LIBRARY</div><h2 id="heading">Artwork gallery</h2><p id="count" aria-live="polite">Loading prompts…</p></div></div>
 <div class="filters">
-<div class="tabs" aria-label="Library view"><button id="gallery-tab" aria-pressed="true">Artwork gallery</button><button id="all-tab" aria-pressed="false">All 10,000 prompts</button></div>
+<div class="tabs" aria-label="Library view"><button id="gallery-tab" aria-pressed="true">Artwork gallery</button><button id="all-tab" aria-pressed="false">10,000 text prompts</button></div>
 <label>Category <select id="category"><option value="">All categories</option></select></label>
 <label>Level <select id="level"><option value="All">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
 </div>
@@ -49,6 +49,7 @@
 <div class="pagination"><button id="back">← Previous</button><span id="page-info"></span><button id="more">Next →</button></div>
 </section>
 <section class="section help"><h2>How to use a prompt</h2><ol><li>Open a card to view the artwork and prompt details.</li><li>Copy the prompt and paste it into your preferred AI tool.</li><li>Adjust the subject, lighting or format to suit your project.</li></ol></section>
+<p class="illustration-note">Gallery images are visual examples. Video and audio cards show still artwork, and technical diagrams and spreadsheet mockups should be checked before use.</p>
 </main>
 <dialog id="detail"><div class="dialog-inner"><button id="close" class="close" aria-label="Close prompt details">×</button><div id="detail-content"></div></div></dialog>
 <footer><a href="/">GetFormulas</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></footer>

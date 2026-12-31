@@ -124,7 +124,9 @@
     try {
       let records;
       if (mode === 'gallery') {
-        records = (unfiltered ? art.slice(8) : art).filter(r => matches(r,q,level));
+        const categoryName = manifest.find(x => x.slug === cat)?.name;
+        records = (unfiltered ? art.slice(8) : art).filter(r =>
+          (!cat || r.category === categoryName) && matches(r,q,level));
       } else {
         const entries = cat ? manifest.filter(x => x.slug === cat) : manifest;
         if (!q && level === 'All') {
@@ -142,6 +144,10 @@
           show(records,total,false); return;
         }
         records = (await loadMany(entries)).filter(r => matches(r,q,level));
+        if (q) {
+          const categoryName = manifest.find(x => x.slug === cat)?.name;
+          records = [...art.filter(r => (!cat || r.category === categoryName) && matches(r,q,level)), ...records];
+        }
       }
       if (current !== revision) return;
       show(records.slice(page*size,(page+1)*size),records.length,unfiltered);
@@ -157,7 +163,7 @@
   function show(records,total,unfiltered) {
     $('cards').replaceChildren(...records.map(r => tile(r)));
     $('heading').textContent = mode === 'gallery' ? (unfiltered ? 'More artwork' : 'Artwork gallery') : 'All prompts';
-    $('count').textContent = total.toLocaleString() + (mode === 'gallery' ? ' original artwork examples' : ' matching prompts');
+    $('count').textContent = total.toLocaleString() + (mode === 'gallery' ? ' artwork examples' : ' matching prompts');
     $('empty').hidden = total !== 0;
     $('page-info').textContent = total ? (page*size+1)+'–'+Math.min((page+1)*size,total)+' of '+total.toLocaleString() : '0 results';
     $('back').disabled = page === 0; $('more').disabled = (page+1)*size >= total;
@@ -167,7 +173,18 @@
     $('results').scrollIntoView({block:'start'});
   }
   async function start() {
-    [manifest,art] = await Promise.all([json('/prompt-catalog/manifest.json'),json('/gallery-art/catalog.json')]);
+    const [categories, earlier, collection] = await Promise.all([
+      json('/prompt-catalog/manifest.json'),json('/gallery-art/catalog.json'),
+      json('/gallery-art/collection-100.json')
+    ]);
+    manifest = categories;
+    // Interleave categories so the first screen represents the whole collection.
+    const groups = manifest.map(c => collection.filter(r => r.category === c.name));
+    art = [];
+    for (let i=0; i<Math.max(...groups.map(g=>g.length)); i++) {
+      for (const group of groups) if (group[i]) art.push(group[i]);
+    }
+    art.push(...earlier);
     drawRanking();
     for (const item of manifest) $('category').add(new Option(item.name,item.slug));
     const requested = new URLSearchParams(location.search).get('category');
@@ -181,8 +198,11 @@
     manifest.forEach((item,i) => {
       const b = el('button',item.name,'theme'); b.type = 'button';
       b.style.setProperty('--tone',tones[i%tones.length]);
-      b.append(el('span',item.count.toLocaleString()+' prompts'));
-      b.onclick = () => { $('category').value = item.slug; $('search').value = ''; $('level').value = 'All'; browseAll(); };
+      b.append(el('span',art.filter(r=>r.category===item.name).length+' image examples'));
+      b.onclick = () => {
+        $('category').value = item.slug; $('search').value = ''; $('level').value = 'All';
+        setMode('gallery'); render(); $('results').scrollIntoView({block:'start'});
+      };
       $('theme-grid').append(b);
     });
     $('gallery-tab').onclick = () => {
@@ -190,7 +210,7 @@
       setMode('gallery'); render();
     };
     $('all-tab').onclick = () => { setMode('all'); render(); };
-    $('category').onchange = () => { setMode('all'); render(); };
+    $('category').onchange = () => { setMode(mode); render(); };
     $('level').onchange = () => { page = 0; render(); };
     $('search-form').onsubmit = e => { e.preventDefault(); browseAll(); };
     $('search').oninput = () => {
