@@ -59,27 +59,14 @@
         location.reload();
       }
     });
-    const footer = document.querySelector('footer') || document.body;
-    const link = document.createElement('button');
-    link.type = 'button';
-    link.className = 'gf-privacy-link';
-    link.textContent = 'Analytics settings';
-    link.addEventListener('click', () => { panel.hidden = false; panel.querySelector('button').focus(); });
-    footer.append(document.createTextNode(' · '), link);
-    const adsLink = document.createElement('button');
-    adsLink.type = 'button';
-    adsLink.className = 'gf-privacy-link';
-    adsLink.textContent = 'Advertising privacy options';
-    adsLink.addEventListener('click', () => {
-      if (window.googlefc && typeof window.googlefc.showRevocationMessage === 'function') {
-        window.googlefc.showRevocationMessage();
-      } else {
-        const message = document.createElement('p');
-        message.textContent = 'Advertising consent options are provided by Google where available.';
-        adsLink.after(message);
-      }
-    });
-    footer.append(document.createTextNode(' · '), adsLink);
+    // Keep preference access on the Privacy Policy page.
+    const settings = document.querySelector('[data-analytics-settings]');
+    if (settings) {
+      settings.addEventListener('click', () => {
+        panel.hidden = false;
+        panel.querySelector('button').focus();
+      });
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
