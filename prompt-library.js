@@ -1,153 +1,210 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const categories = $('categories'), sub = $('subcategory'), search = $('search');
-  const level = $('level'), cards = $('cards'), more = $('more'), status = $('status');
-  const cache = new Map(), pending = new Map(), edits = new Map();
-  const pageSize = 20;
-  let manifest = [], active = '', limit = pageSize, revision = 0, timer;
-  const norm = value => value.toLowerCase().trim().replace(/\s+/g, ' ');
+  const cache = new Map(), pending = new Map();
+  let manifest = [], art = [], mode = 'gallery', page = 0, revision = 0, timer;
+  const size = 24;
+  const rankKey = 'getformulas-local-prompt-copies';
+  let ranks = {};
+  try { ranks = JSON.parse(localStorage.getItem(rankKey) || '{}') || {}; } catch {}
+  const norm = s => String(s || '').toLowerCase().trim().replace(/\s+/g, ' ');
+  function el(tag, text, cls) {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  }
+  async function json(url) {
+    const r = await fetch(url);
+    if (!r.ok) throw Error('Unable to load library');
+    return r.json();
+  }
   async function load(entry) {
     if (cache.has(entry.slug)) return cache.get(entry.slug);
-    if (!pending.has(entry.slug)) {
-      const promise = fetch('/prompt-catalog/' + entry.file).then(r => {
-        if (!r.ok) throw Error('Unable to load category');
-        return r.json();
-      }).then(data => { cache.set(entry.slug, data); return data; })
-        .finally(() => pending.delete(entry.slug));
-      pending.set(entry.slug, promise);
-    }
+    if (!pending.has(entry.slug)) pending.set(entry.slug,
+      json('/prompt-catalog/' + entry.file).then(data => {
+        cache.set(entry.slug, data); return data;
+      }).finally(() => pending.delete(entry.slug)));
     return pending.get(entry.slug);
   }
   async function loadMany(entries) {
     const result = new Array(entries.length);
     let next = 0;
-    await Promise.all(Array.from({length: Math.min(4, entries.length)}, async () => {
+    await Promise.all(Array.from({length:Math.min(4, entries.length)}, async () => {
       while (next < entries.length) {
-        const i = next++;
-        result[i] = await load(entries[i]);
+        const i = next++; result[i] = await load(entries[i]);
       }
     }));
     return result.flat();
   }
-  function drawCategories() {
-    categories.replaceChildren();
-    for (const item of [{name:'All categories',slug:'',count:10000}, ...manifest]) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = item.name + ' (' + item.count.toLocaleString() + ')';
-      button.setAttribute('aria-pressed', String(active === item.slug));
-      button.addEventListener('click', () => {
-        active = item.slug; limit = pageSize; sub.value = '';
-        const url = new URL(location.href);
-        if (active) url.searchParams.set('category', active);
-        else url.searchParams.delete('category');
-        history.replaceState(null, '', url);
-        drawCategories(); drawSubcategories(); render();
-      });
-      categories.append(button);
+  function tile(r, eager = false) {
+    const b = el('button', null, 'tile'); b.type = 'button';
+    if (r.image) {
+      const img = el('img'); img.src = r.image; img.alt = r.title;
+      img.loading = eager ? 'eager' : 'lazy'; img.decoding = 'async';
+      b.append(img, el('span', 'Artwork', 'badge'));
+    } else {
+      const graphic = el('div', 'Aa', 'text-art');
+      graphic.setAttribute('aria-hidden','true'); b.append(graphic);
+    }
+    const body = el('div', null, 'tile-body');
+    body.append(el('h3', r.title), el('span', r.category + ' · ' + r.tool, 'meta'));
+    b.append(body); b.addEventListener('click', () => openDetail(r));
+    return b;
+  }
+  function recordCopy(r) {
+    const entry = manifest.find(x => x.name === r.category);
+    ranks[r.id] = {title:r.title, slug:entry?.slug || '', count:(ranks[r.id]?.count || 0)+1};
+    try { localStorage.setItem(rankKey, JSON.stringify(ranks)); } catch {}
+    drawRanking();
+  }
+  function drawRanking() {
+    const list = $('ranking-list'); list.replaceChildren();
+    const top = Object.entries(ranks).filter(([,v])=>v && Number.isFinite(v.count) && v.count>0)
+      .sort((a,b)=>b[1].count-a[1].count).slice(0,5);
+    $('ranking-note').hidden = top.length > 0;
+    for (const [id,item] of top) {
+      const li = el('li'), b = el('button',item.title); b.type = 'button';
+      b.onclick = async () => {
+        try {
+          let r = art.find(x=>x.id===id);
+          if (!r) {
+            const entry = manifest.find(x=>x.slug===item.slug);
+            if (entry) r = (await load(entry)).find(x=>x.id===id);
+          }
+          if (r) openDetail(r);
+        } catch { $('status').textContent = 'Could not open this prompt.'; }
+      };
+      li.append(b, el('small',' · '+item.count+' copies')); list.append(li);
     }
   }
-  function drawSubcategories() {
-    const values = active ? (manifest.find(x => x.slug === active)?.subcategories || []) :
-      [...new Set(manifest.flatMap(x => x.subcategories))].sort();
-    sub.replaceChildren(new Option('All subcategories', ''));
-    for (const value of values) sub.add(new Option(value, value));
-  }
-  function cardFor(record) {
-    const card = document.createElement('article'); card.className = 'prompt';
-    const tag = document.createElement('div'); tag.className = 'tag';
-    tag.textContent = record.category + ' · ' + record.subcategory + ' · ' + record.level;
-    const title = document.createElement('h3'); title.textContent = record.title;
-    const meta = document.createElement('p'); meta.textContent = 'Use: ' + record.use + ' · Suggested tool: ' + record.tool;
-    const area = document.createElement('textarea');
-    area.value = edits.get(record.id) ?? record.prompt;
-    area.setAttribute('aria-label', record.title + ' prompt');
-    area.addEventListener('input', () => edits.set(record.id, area.value));
-    const copy = document.createElement('button'); copy.type = 'button'; copy.textContent = 'Copy prompt';
-    async function copyText(value, button) {
+  function openDetail(r) {
+    const root = $('detail-content'); root.replaceChildren();
+    const layout = el('div', null, 'detail-layout');
+    if (r.image) {
+      const img = el('img'); img.src = r.image; img.alt = r.title; layout.append(img);
+    }
+    const content = el('div');
+    content.append(el('div', r.category + ' · ' + r.subcategory, 'eyebrow'),
+      el('h2', r.title), el('p', r.tool + ' · ' + r.level, 'meta'));
+    const area = el('textarea'); area.value = r.prompt;
+    area.setAttribute('aria-label','Editable prompt');
+    const copy = el('button','Copy prompt','primary'); copy.type = 'button';
+    copy.addEventListener('click', async () => {
       try {
-        if (!navigator.clipboard || !window.isSecureContext) throw Error('Clipboard unavailable');
-        await navigator.clipboard.writeText(value);
-        button.textContent = 'Copied';
-        status.textContent = 'Copied to clipboard.';
+        if (!navigator.clipboard) throw Error();
+        await navigator.clipboard.writeText(area.value);
+        copy.textContent = 'Copied';
+        recordCopy(r);
+        $('status').textContent = 'Prompt copied to clipboard.';
       } catch {
-        if (value === area.value) { area.focus(); area.select(); }
-        else {
-          const temporary = document.createElement('textarea');
-          temporary.value = value; temporary.setAttribute('aria-label', 'Example to copy');
-          details.append(temporary); temporary.focus(); temporary.select();
-          temporary.addEventListener('blur', () => temporary.remove(), {once:true});
-        }
-        status.textContent = 'Text selected. Use your device’s Copy command.';
+        area.focus(); area.select(); copy.textContent = 'Text selected — copy manually';
       }
-    }
-    copy.onclick = () => copyText(area.value, copy);
-    const details = document.createElement('details'); details.className = 'prompt-example';
-    const summary = document.createElement('summary'); summary.textContent = 'View example';
-    const example = document.createElement('p'); example.textContent = record.example;
-    const copyExample = document.createElement('button'); copyExample.type = 'button';
-    copyExample.textContent = 'Copy example'; copyExample.onclick = () => copyText(record.example, copyExample);
-    details.append(summary, example, copyExample);
-    card.append(tag, title, meta, area, copy, details);
-    return card;
+    });
+    content.append(area, copy);
+    if (r.example && !r.image) content.append(el('h3','Example'), el('p',r.example,'meta'));
+    layout.append(content); root.append(layout);
+    $('detail').showModal();
+  }
+  function setMode(value) {
+    mode = value; page = 0;
+    $('gallery-tab').setAttribute('aria-pressed', String(mode === 'gallery'));
+    $('all-tab').setAttribute('aria-pressed', String(mode === 'all'));
+  }
+  function matches(r, q, level) {
+    return (level === 'All' || r.level === level) &&
+      (!q || norm([r.title,r.prompt,r.category,r.subcategory,r.tool].join(' ')).includes(q));
   }
   async function render() {
-    const current = ++revision;
-    const q = norm(search.value), chosenSub = sub.value, chosenLevel = level.value;
-    const entries = active ? manifest.filter(x => x.slug === active) : manifest;
-    cards.setAttribute('aria-busy', 'true'); more.hidden = true; $('empty').hidden = true;
-    $('heading').textContent = active ? entries[0].name : 'All prompts';
+    const current = ++revision, q = norm($('search').value);
+    const cat = $('category').value, level = $('level').value;
+    const unfiltered = mode === 'gallery' && !q && !cat && level === 'All';
+    $('featured').hidden = !unfiltered; $('themes').hidden = !unfiltered;
+    $('cards').setAttribute('aria-busy','true');
     try {
-      let records, total;
-      if (!q && !chosenSub && chosenLevel === 'All') {
-        total = entries.reduce((n, e) => n + e.count, 0);
-        const needed = []; let size = 0;
-        for (const entry of entries) { if (size >= limit) break; needed.push(entry); size += entry.count; }
-        records = (await loadMany(needed)).slice(0, limit);
+      let records;
+      if (mode === 'gallery') {
+        records = (unfiltered ? art.slice(8) : art).filter(r => matches(r,q,level));
       } else {
-        records = (await loadMany(entries)).filter(r =>
-          (!chosenSub || r.subcategory === chosenSub) &&
-          (chosenLevel === 'All' || r.level === chosenLevel) &&
-          (!q || norm([r.title, r.prompt, r.category, r.subcategory, r.use, r.tool].join(' ')).includes(q)));
-        total = records.length; records = records.slice(0, limit);
+        const entries = cat ? manifest.filter(x => x.slug === cat) : manifest;
+        if (!q && level === 'All') {
+          const total = entries.reduce((n,x) => n+x.count,0);
+          const offset = page*size;
+          let start = 0; const needed = [];
+          for (const entry of entries) {
+            if (start < offset+size && start+entry.count > offset) needed.push(entry);
+            start += entry.count;
+          }
+          const preceding = entries.slice(0, entries.indexOf(needed[0])).reduce((n,x)=>n+x.count,0);
+          const batch = await loadMany(needed);
+          records = batch.slice(offset-preceding,offset-preceding+size);
+          if (current !== revision) return;
+          show(records,total,false); return;
+        }
+        records = (await loadMany(entries)).filter(r => matches(r,q,level));
       }
       if (current !== revision) return;
-      cards.replaceChildren(...records.map(cardFor));
-      $('count').textContent = total.toLocaleString() + ' prompts';
-      $('empty').hidden = total !== 0; more.hidden = records.length >= total;
-      more.textContent = 'Load more prompts';
+      show(records.slice(page*size,(page+1)*size),records.length,unfiltered);
     } catch {
-      if (current !== revision) return;
-      cards.replaceChildren(); $('count').textContent = 'Could not load prompts';
-      status.textContent = 'Check your connection and try again.';
-      more.hidden = false; more.textContent = 'Retry';
+      if (current === revision) {
+        $('cards').replaceChildren(); $('count').textContent = 'Could not load prompts. Please try again.';
+        $('empty').hidden = true; $('page-info').textContent = '';
+      }
     } finally {
-      if (current === revision) cards.setAttribute('aria-busy', 'false');
+      if (current === revision) $('cards').setAttribute('aria-busy','false');
     }
   }
+  function show(records,total,unfiltered) {
+    $('cards').replaceChildren(...records.map(r => tile(r)));
+    $('heading').textContent = mode === 'gallery' ? (unfiltered ? 'More artwork' : 'Artwork gallery') : 'All prompts';
+    $('count').textContent = total.toLocaleString() + (mode === 'gallery' ? ' original artwork examples' : ' matching prompts');
+    $('empty').hidden = total !== 0;
+    $('page-info').textContent = total ? (page*size+1)+'–'+Math.min((page+1)*size,total)+' of '+total.toLocaleString() : '0 results';
+    $('back').disabled = page === 0; $('more').disabled = (page+1)*size >= total;
+  }
+  function browseAll() {
+    setMode('all'); render();
+    $('results').scrollIntoView({block:'start'});
+  }
   async function start() {
-    const response = await fetch('/prompt-catalog/manifest.json');
-    if (!response.ok) throw Error('Catalog unavailable');
-    manifest = await response.json();
-    const requested = new URLSearchParams(location.search).get('category') || '';
-    active = manifest.some(x => x.slug === requested) ? requested : '';
-    drawCategories(); drawSubcategories();
-    search.addEventListener('input', () => {
-      ++revision; clearTimeout(timer); limit = pageSize;
-      timer = setTimeout(render, 250);
+    [manifest,art] = await Promise.all([json('/prompt-catalog/manifest.json'),json('/gallery-art/catalog.json')]);
+    drawRanking();
+    for (const item of manifest) $('category').add(new Option(item.name,item.slug));
+    const requested = new URLSearchParams(location.search).get('category');
+    if (manifest.some(x=>x.slug === requested)) {
+      $('category').value = requested; setMode('all');
+    }
+    $('rail').replaceChildren(...art.slice(0,8).map((r,i)=>tile(r,i<4)));
+    $('prev').onclick = () => $('rail').scrollBy({left:-$('rail').clientWidth*.8,behavior:'smooth'});
+    $('next').onclick = () => $('rail').scrollBy({left:$('rail').clientWidth*.8,behavior:'smooth'});
+    const tones = ['#34305d','#1b4055','#43324d','#244441'];
+    manifest.forEach((item,i) => {
+      const b = el('button',item.name,'theme'); b.type = 'button';
+      b.style.setProperty('--tone',tones[i%tones.length]);
+      b.append(el('span',item.count.toLocaleString()+' prompts'));
+      b.onclick = () => { $('category').value = item.slug; $('search').value = ''; $('level').value = 'All'; browseAll(); };
+      $('theme-grid').append(b);
     });
-    sub.addEventListener('change', () => { limit = pageSize; render(); });
-    level.addEventListener('change', () => { limit = pageSize; render(); });
-    more.addEventListener('click', () => {
-      if (more.textContent === 'Retry') more.textContent = 'Load more prompts';
-      else limit += pageSize;
-      render();
+    $('gallery-tab').onclick = () => {
+      $('category').value = ''; $('search').value = ''; $('level').value = 'All';
+      setMode('gallery'); render();
+    };
+    $('all-tab').onclick = () => { setMode('all'); render(); };
+    $('category').onchange = () => { setMode('all'); render(); };
+    $('level').onchange = () => { page = 0; render(); };
+    $('search-form').onsubmit = e => { e.preventDefault(); browseAll(); };
+    $('search').oninput = () => {
+      ++revision; clearTimeout(timer);
+      timer = setTimeout(() => { setMode('all'); render(); },300);
+    };
+    document.querySelectorAll('[data-query]').forEach(b => b.onclick = () => {
+      $('search').value = b.dataset.query; $('category').value = ''; browseAll();
     });
+    $('back').onclick = () => { if (page) { page--; render(); $('results').scrollIntoView(); } };
+    $('more').onclick = () => { page++; render(); $('results').scrollIntoView(); };
+    $('close').onclick = () => $('detail').close();
+    $('detail').addEventListener('click',e => { if (e.target === $('detail')) $('detail').close(); });
     render();
   }
-  start().catch(() => {
-    $('count').textContent = 'Catalog unavailable';
-    status.textContent = 'Please refresh the page to try again.';
-  });
+  start().catch(() => { $('count').textContent = 'Library unavailable. Please refresh to retry.'; });
 })();

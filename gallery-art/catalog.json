@@ -1,0 +1,322 @@
+[
+  {
+    "id": "gallery-01",
+    "title": "Silk sari at the arch",
+    "subcategory": "Portraits",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A fictional South Asian woman in a teal silk sari seated beside a terracotta arch, warm morning light, subtle gold jewelry, editorial portrait, natural skin texture. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-01.jpg"
+  },
+  {
+    "id": "gallery-02",
+    "title": "Vintage bookshop portrait",
+    "subcategory": "Portraits",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A fictional young man in an olive jacket in a vintage bookshop, warm brass lamp, cinematic depth of field and natural expression. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-02.jpg"
+  },
+  {
+    "id": "gallery-03",
+    "title": "Alpine canoe at dawn",
+    "subcategory": "Landscapes",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A misty alpine lake at dawn with a tiny red canoe, layered forested mountains, pink light on snowy peaks, tranquil landscape photography. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-03.jpg"
+  },
+  {
+    "id": "gallery-04",
+    "title": "Sculptural cobalt perfume",
+    "subcategory": "Product Photography",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A sculptural translucent cobalt glass perfume bottle on a sandstone plinth, directional sunlight and soft shadows, luxury product photograph without branding. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-04.jpg"
+  },
+  {
+    "id": "gallery-05",
+    "title": "Potter at the wheel",
+    "subcategory": "Portraits",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of An elderly woman working at a pottery wheel in a sunlit studio, candid documentary photography, warm earth tones and tactile clay. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-05.jpg"
+  },
+  {
+    "id": "gallery-06",
+    "title": "Garden above the clouds",
+    "subcategory": "Illustration",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A surreal floating island garden with a pink flowering tree, stone pavilion and waterfall above clouds, richly detailed fantasy illustration. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-06.jpg"
+  },
+  {
+    "id": "gallery-07",
+    "title": "Dew on violet petals",
+    "subcategory": "Macro & Nature",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of Extreme macro photograph of a clear dewdrop on a violet flower petal, delicate veins, soft background bokeh and natural light. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-07.jpg"
+  },
+  {
+    "id": "gallery-08",
+    "title": "Rainy future street",
+    "subcategory": "Street Photography",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A quiet futuristic city street after rain at blue hour, luminous windows and flowering trees reflected in wet pavement, cinematic wide composition. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-08.jpg"
+  },
+  {
+    "id": "gallery-09",
+    "title": "Coral and indigo poster",
+    "subcategory": "Graphic Design",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of An abstract geometric poster with coral circles, deep indigo curves and fine vertical lines, tactile paper grain, balanced minimalist composition without text. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-09.jpg"
+  },
+  {
+    "id": "gallery-10",
+    "title": "Clay fox in the forest",
+    "subcategory": "3D Illustration",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A whimsical handcrafted orange clay fox sitting in a tiny mossy forest with red mushrooms, miniature scene, soft natural lighting and tactile clay detail. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-10.jpg"
+  },
+  {
+    "id": "gallery-11",
+    "title": "Coffee and pastry still life",
+    "subcategory": "Food Photography",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of Overhead editorial photograph of a latte with leaf-shaped foam art, almond croissant and figs on rustic ceramics, soft warm window light. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-11.jpg"
+  },
+  {
+    "id": "gallery-12",
+    "title": "Lavender conservatory portrait",
+    "subcategory": "Portraits",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A fictional woman in a lavender evening dress in a lush botanical conservatory, orchids and glass roof, elegant soft daylight, editorial fashion portrait. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-12.jpg"
+  },
+  {
+    "id": "gallery-13",
+    "title": "Turquoise coastline aerial",
+    "subcategory": "Landscapes",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of Aerial photograph of turquoise water and white surf breaking along a rugged coastline, vivid natural colors, crisp wave patterns. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-13.jpg"
+  },
+  {
+    "id": "gallery-14",
+    "title": "Paper-cut mountain layers",
+    "subcategory": "Illustration",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A layered paper-cut mountain landscape with pine forests and a coral sun, visible paper edges, subtle shadows and muted blue-green colors. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-14.jpg"
+  },
+  {
+    "id": "gallery-15",
+    "title": "Sunlit library interior",
+    "subcategory": "Architecture",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A minimalist library interior with tall wooden shelves, arched ceiling and sunlit windows, serene architectural photography, warm neutral materials. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-15.jpg"
+  },
+  {
+    "id": "gallery-16",
+    "title": "Spiral galaxy study",
+    "subcategory": "Scientific Visualization",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A luminous spiral galaxy in deep space, bright warm core and blue star-forming arms, realistic astronomical-inspired visualization against a dark field. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-16.jpg"
+  },
+  {
+    "id": "gallery-17",
+    "title": "Architect in her studio",
+    "subcategory": "Portraits",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A fictional middle-aged Black woman architect in a bright concrete studio with architectural models, confident editorial portrait, soft directional daylight. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-17.jpg"
+  },
+  {
+    "id": "gallery-18",
+    "title": "Desert town linen portrait",
+    "subcategory": "Portraits",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A fictional curly-haired Indian man wearing cream linen walking through a sunlit desert town, warm sandstone walls, natural cinematic editorial photograph. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-18.jpg"
+  },
+  {
+    "id": "gallery-19",
+    "title": "Rain-window fashion portrait",
+    "subcategory": "Portraits",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A fictional East Asian woman in a charcoal suit beside a rainy window, moody cool light, shallow depth of field and elegant editorial framing. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-19.jpg"
+  },
+  {
+    "id": "gallery-20",
+    "title": "Mountain cabin portrait",
+    "subcategory": "Portraits",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A fictional older bearded man in a knitted sweater inside a mountain cabin, warm firelight, snowy peaks beyond the window, natural cinematic portrait. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-20.jpg"
+  },
+  {
+    "id": "gallery-21",
+    "title": "Mint sneaker water splash",
+    "subcategory": "Product Photography",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of An unbranded mint green running shoe suspended in a clear water splash, crisp droplets, teal background, high-speed commercial product photograph. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-21.jpg"
+  },
+  {
+    "id": "gallery-22",
+    "title": "Lemons on blue ceramics",
+    "subcategory": "Illustration",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A painterly oil still life of rustic yellow lemons on a blue ceramic plate, visible brushwork, warm natural light and rich texture. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-22.jpg"
+  },
+  {
+    "id": "gallery-23",
+    "title": "Copper desk lamp study",
+    "subcategory": "Product Photography",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of An elegant copper desk lamp on a dark plum background, sculptural curved stem and warm glow, premium minimalist product render. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-23.jpg"
+  },
+  {
+    "id": "gallery-24",
+    "title": "Snowy courtyard architecture",
+    "subcategory": "Architecture",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A quiet Japanese-inspired courtyard with wooden architecture, snow-covered branches and raked snow, soft winter daylight, architectural photograph. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-24.jpg"
+  },
+  {
+    "id": "gallery-25",
+    "title": "Iridescent glass torus",
+    "subcategory": "3D Illustration",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A transparent glass torus with iridescent light reflections, sophisticated studio 3D render, smooth materials and soft shadows. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-25.jpg"
+  },
+  {
+    "id": "gallery-26",
+    "title": "Hummingbird and hibiscus",
+    "subcategory": "Illustration",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A watercolor hummingbird hovering beside a red hibiscus flower, translucent pigment and delicate paper texture, airy botanical composition. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-26.jpg"
+  },
+  {
+    "id": "gallery-27",
+    "title": "Yellow and navy geometry",
+    "subcategory": "Graphic Design",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A bold minimalist graphic composition of warm yellow circles and navy geometric shapes, precise lines, clean flat colors without lettering. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-27.jpg"
+  },
+  {
+    "id": "gallery-28",
+    "title": "Clay coastal village",
+    "subcategory": "3D Illustration",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A detailed miniature coastal village made of clay, pastel houses, lighthouse and small boat, tactile handcrafted 3D scene in clear daylight. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-28.jpg"
+  },
+  {
+    "id": "gallery-29",
+    "title": "Desert dunes at sunset",
+    "subcategory": "Landscapes",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A dramatic aerial view of desert dunes at sunset, sculptural ridges and long shadows, warm orange light, cinematic landscape photograph. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-29.jpg"
+  },
+  {
+    "id": "gallery-30",
+    "title": "Emerald beetle macro",
+    "subcategory": "Macro & Nature",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A macro photograph of an iridescent emerald beetle on a dew-covered leaf, detailed shell texture and soft green background. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-30.jpg"
+  },
+  {
+    "id": "gallery-31",
+    "title": "Foggy retro train platform",
+    "subcategory": "Cinematic Scenes",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of An atmospheric retro-futuristic train platform in fog, warm globe lights and a sleek train, wet reflections and cinematic blue-gray color grading. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-31.jpg"
+  },
+  {
+    "id": "gallery-32",
+    "title": "Underwater observatory",
+    "subcategory": "Illustration",
+    "category": "AI Images and Photography",
+    "tool": "ChatGPT",
+    "level": "Intermediate",
+    "prompt": "Create an original image of A whimsical illustrated underwater observatory with a telescope, arched glass windows and passing fish, rich teal and amber colors, detailed storybook scene. Keep the composition coherent and avoid logos, watermarks and unintended text.",
+    "image": "/gallery-art/art-32.jpg"
+  }
+]
