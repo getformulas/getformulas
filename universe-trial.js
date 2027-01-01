@@ -101,7 +101,7 @@
       const close=document.createElement('button');close.textContent='Close';close.onclick=()=>dialog.close();dialog.append(close);if(!dialog.open)dialog.showModal();
     }
     if(nav){const before=Array.from(nav.querySelectorAll('a')).find(a=>a.textContent.trim()==='About');
-      [['Formula Lab','lab']].forEach(([name,mode])=>{const a=document.createElement('a');a.href='#'+mode;a.textContent=name;a.onclick=e=>{e.preventDefault();panel(mode);};nav.insertBefore(a,before?.parentNode===nav?before:null);});}
+      [['Recommended Tools','lab']].forEach(([name,mode])=>{const a=document.createElement('a');a.href='#'+mode;a.textContent=name;a.onclick=e=>{e.preventDefault();panel(mode);};nav.insertBefore(a,before?.parentNode===nav?before:null);});}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installUniverseTrial);
   else installUniverseTrial();
